@@ -24,7 +24,7 @@ QMAKE_EXTRA := -spec macx-g++
 endif
 
 # Set basic flags, these can be overridden from the environment
-CFLAGS = -O2
+CFLAGS = -O2 -Wno-implicit-function-declaration
 CXXFLAGS = -O2
 
 # Add CPPFLAGS

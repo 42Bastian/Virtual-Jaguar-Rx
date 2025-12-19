@@ -77,6 +77,7 @@ OBJS := \
 	obj/op.o           \
 	obj/state.o        \
 	obj/tom.o          \
+	obj/uart.o	   \
 	obj/universalhdr.o \
 	obj/wavetable.o
 

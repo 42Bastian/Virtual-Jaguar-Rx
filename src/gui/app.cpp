@@ -30,6 +30,7 @@
 #include "mainwin.h"
 #include "profile.h"
 #include "settings.h"
+#include "uart.h"
 #include "version.h"
 #include <iostream>
 #include <cstdio>
@@ -214,6 +215,7 @@ bool ParseCommandLine(int argc, char * argv[])
 				"   --es-debugger     Erase debugger mode settings only\n"
 				"   --please-dont-kill-my-computer\n"
 				"                 -z  Run Virtual Jaguar without \"snow\"\n"
+				"   --stdout      -u  Output UART to stdout\n"
 				"\n"
 				"Invoking Virtual Jaguar with no filename will cause it to boot up\n"
 				"with the VJ GUI. Using Alpine mode will enable log file.\n"
@@ -288,6 +290,11 @@ bool ParseCommandLine(int argc, char * argv[])
 			printf("DRAM size set at 8 MBytes.\n");
 			vjs.DRAM_size = 0x800000;
 		}
+
+        if ((strcmp(argv[i], "--stdout") == 0) || (strcmp(argv[i], "-u") == 0))
+        {
+            UARTEnableStdout(true);
+        }
 
 		// Check for filename
 		if (argv[i][0] != '-')
@@ -376,6 +383,11 @@ void ParseOptions(int argc, char * argv[])
 		if (strcmp(argv[i], "--no-blur") == 0)
 		{
 			vjs.glFilter = 0;
+		}
+
+		if ((strcmp(argv[i], "--stdout") == 0) || (strcmp(argv[i], "-u") == 0))
+		{
+		    UARTEnableStdout(true);
 		}
 	}
 }

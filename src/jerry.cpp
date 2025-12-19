@@ -173,6 +173,7 @@
 #include "memtrack.h"
 #include "settings.h"
 #include "tom.h"
+#include "uart.h"
 //#include "memory.h"
 #include "wavetable.h"
 #include "state.h"
@@ -539,6 +540,11 @@ WriteLog("JERRY: Unhandled timer read (BYTE) at %08X...\n", offset);
 		// This is wrong, should only have the lowest bit from $F14001
 		return value | EepromReadByte(offset);
 	}
+	else if(offset == 0xF10030)
+	{
+	    //asictrl &= ~0x0100;
+	    return UARTReadByte();
+	}
 	else if (offset >= 0xF14000 && offset <= 0xF1A0FF)
 		return EepromReadByte(offset);
 
@@ -574,6 +580,13 @@ uint16_t JERRYReadWord(uint32_t offset, uint32_t who/*=UNKNOWN*/)
 	{
 WriteLog("JERRY: Unhandled timer read (WORD) at %08X...\n", offset);
 	}
+	else if(offset == 0xF10032)
+	{
+	    // bits 0-5 and 14, reflect the asictrl register
+	    asistat = (asistat & 0xBFE0) | (asictrl & 0x401F);
+	    //printf("0x%X\n", asictrl);
+	    return asistat;
+	}
 //	else if ((offset >= 0xF10010) && (offset <= 0xF10015))
 //		return clock_word_read(offset);
 	else if (offset == 0xF10020)
@@ -588,6 +601,11 @@ WriteLog("JERRY: Unhandled timer read (WORD) at %08X...\n", offset);
 	else if ((offset >= 0xF14000) && (offset <= 0xF1A0FF))
 		return EepromReadWord(offset);
 
+	else if(offset == 0xF10030)
+	{
+	    //asictrl &= ~0x0100;
+	    return UARTReadWord();
+	}
 /*if (offset >= 0xF1D000)
 	WriteLog("JERRY: Reading word at %08X [%04X]...\n", offset, ((uint16_t)jerry_ram_8[(offset+0)&0xFFFF] << 8) | jerry_ram_8[(offset+1)&0xFFFF]);//*/
 
@@ -685,6 +703,12 @@ WriteLog("JERRYWriteByte: Unhandled byte write to JOYSTICK by %s.\n", whoName[wh
 	{
 		EepromWriteByte(offset, data);
 		return;
+	}
+	else if(offset == 0xF10030)
+	{
+	    //asictrl &= ~0x0100;
+	    UARTWriteByte(data);
+	    return;
 	}
 
 //Need to protect write attempts to Wavetable ROM (F1D000-FFF)
@@ -818,6 +842,12 @@ else if (offset == 0xF10020)
 	if (offset >= 0xF1D000 && offset <= 0xF1DFFF)
 		return;
 
+	if(offset == 0xF10030)
+	{
+	    //asictrl &= ~0x0100;
+	    UARTWriteWord(data);
+	    return;
+	}
 //	jerry_ram_8[(offset+0) & 0xFFFF] = (data >> 8) & 0xFF;
 //	jerry_ram_8[(offset+1) & 0xFFFF] = data & 0xFF;
 }
