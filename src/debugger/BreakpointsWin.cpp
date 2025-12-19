@@ -40,7 +40,7 @@ layout(new QVBoxLayout)
 #endif
 
 	// Set the font
-	QFont fixedFont("Lucida Console", 8, QFont::Normal);
+	QFont fixedFont("Monaco", 14, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 
 	// Set the new layout with proper identation and readibility

@@ -29,7 +29,7 @@ hbox1(new QHBoxLayout)
 	setWindowTitle(tr("Output Video"));
 	//setCentralWidget(videoWidget);
 
-//	QFont fixedFont("Lucida Console", 8, QFont::Normal);
+//	QFont fixedFont("Monaco", 14, QFont::Normal);
 	//	QFont fixedFont("", 8, QFont::Normal);
 //	fixedFont.setStyleHint(QFont::TypeWriter);
 //	text->setFont(fixedFont);

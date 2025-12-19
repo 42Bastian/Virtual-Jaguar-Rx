@@ -26,7 +26,7 @@ hwregsblitterWin(new HWRegsBlitterBrowserWindow)
 	setWindowTitle(tr("Hardware Registers Browser"));
 
 	// Set the font
-	QFont fixedFont("Lucida Console", 8, QFont::Normal);
+	QFont fixedFont("Monaco", 14, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 
 	//

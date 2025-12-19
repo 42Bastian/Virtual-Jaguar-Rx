@@ -41,7 +41,7 @@ layout(new QVBoxLayout)
 	setWindowTitle(tr("Call Stack"));
 
 	// Set the font
-	QFont fixedFont("Lucida Console", 8, QFont::Normal);
+	QFont fixedFont("Monaco", 14, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 
 #ifdef CS_LAYOUTTEXTS

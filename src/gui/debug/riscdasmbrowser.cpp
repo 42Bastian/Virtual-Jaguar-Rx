@@ -44,7 +44,7 @@ RISCDasmBrowserWindow::RISCDasmBrowserWindow(QWidget * parent/*= 0*/): QWidget(p
 	// Need to set the size as well...
 //	resize(560, 480);
 
-	QFont fixedFont("Lucida Console", 8, QFont::Normal);
+	QFont fixedFont("Monaco", 14, QFont::Normal);
 //	QFont fixedFont("", 8, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 	text->setFont(fixedFont);

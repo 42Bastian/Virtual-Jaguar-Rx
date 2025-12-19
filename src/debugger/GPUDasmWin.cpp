@@ -24,7 +24,7 @@ GPUDasmWindow::GPUDasmWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt::Dialo
 	layout(new QVBoxLayout), text(new QLabel),
 	memBase(GPUReadLong(0xF02110, DEBUG))
 {
-	QFont fixedFont("Lucida Console", 8, QFont::Normal);
+	QFont fixedFont("Monaco", 14, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 	text->setFont(fixedFont);
 	setLayout(layout);

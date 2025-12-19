@@ -54,7 +54,7 @@ PtrWatchInfo(NULL)
 	setWindowTitle(tr("All Watch"));
 
 	// set the font
-	QFont fixedFont("Lucida Console", 8, QFont::Normal);
+	QFont fixedFont("Monaco", 14, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 
 #ifdef AW_LAYOUTTEXTS

@@ -32,7 +32,7 @@ model(new QStandardItemModel)
 #endif
 {
 	// Set font
-	QFont fixedFont("Lucida Console", 8, QFont::Normal);
+	QFont fixedFont("Monaco", 14, QFont::Normal);
 	fixedFont.setStyleHint(QFont::Monospace);   //TypeWriter
 	fixedFont.setLetterSpacing(QFont::PercentageSpacing, 100);
 
