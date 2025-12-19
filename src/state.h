@@ -33,6 +33,7 @@
 #define SWAP16(_x)	(((_x & 0xff00) >> 8) | ((_x & 0x00ff) << 8))
 #define	SWAP32(_x)	(((_x & 0xff000000) >> 24) | ((_x & 0x00ff0000) >> 8) | ((_x & 0x0000ff00) << 8) | ((_x & 0x000000ff) << 24))
 
+/*
 inline uint64_t htonll(uint64_t value)
 {
 #if __BYTE_ORDER == __LITTLE_ENDIAN
@@ -45,7 +46,7 @@ inline uint64_t htonll(uint64_t value)
 }
 
 #define ntohll(x) htonll(x)
-
+*/
 extern size_t DumpSaveState(void);
 extern size_t LoadSaveState(void);
 extern size_t CanTryToLoadSaveState(void);

@@ -28,7 +28,7 @@
 
 #include "debugger/localbrowser.h"
 #include "memory.h"
-#include "debugger/DBGManager.h"
+\anager.h"
 #include "settings.h"
 #include "m68000/m68kinterface.h"
 

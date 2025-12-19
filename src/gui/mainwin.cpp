@@ -97,7 +97,7 @@
 #include "jagcdbios.h"
 #include "joystick.h"
 #include "m68000/m68kinterface.h"
-#include "debugger/DBGManager.h"
+//->\anager.h"
 #include "debugger/VideoWin.h"
 //#include "debugger/DasmWin.h"
 #include "debugger/SourcesWin.h"
@@ -109,10 +109,10 @@
 #include "debugger/NewFnctBreakpointWin.h"
 #include "debugger/FilesrcListWin.h"
 #include "debugger/exceptionvectortablebrowser.h"
-#include "debugger/allwatchbrowser.h"
-#include "debugger/localbrowser.h"
-#include "debugger/heapallocatorbrowser.h"
-#include "debugger/callstackbrowser.h"
+//->#include "debugger/allwatchbrowser.h"
+//->#include "debugger/localbrowser.h"
+//->#include "debugger/heapallocatorbrowser.h"
+//->#include "debugger/callstackbrowser.h"
 #include "debugger/CartFilesListWin.h"
 #include "debugger/SaveDumpAsWin.h"
 
@@ -197,7 +197,7 @@ MainWin::MainWin(bool autoRun): running(true), powerButtonOn(false),
 	helpWin = new HelpWindow(this);
 	filePickWin = new FilePickerWindow(this);
 	emuStatusWin = new EmuStatusWindow(this);
-	
+
 	// windows alpine mode features
 	romcartBrowseWin = new ROMCartBrowserWindow(this);
 	stackBrowseWin = new StackBrowserWindow(this);
@@ -219,14 +219,14 @@ MainWin::MainWin(bool autoRun): running(true), powerButtonOn(false),
 		//VideoOutputWin->setCentralWidget()
 		//DasmWin = new DasmWindow();
 		//DasmWin = new DasmWindow(this);
-		allWatchBrowseWin = new AllWatchBrowserWindow(this);
-		LocalBrowseWin = new LocalBrowserWindow(this);
-		heapallocatorBrowseWin = new HeapAllocatorBrowserWindow(this);
+//->		allWatchBrowseWin = new AllWatchBrowserWindow(this);
+//->		LocalBrowseWin = new LocalBrowserWindow(this);
+//->		heapallocatorBrowseWin = new HeapAllocatorBrowserWindow(this);
 		BreakpointsWin = new BreakpointsWindow(this);
 		NewFunctionBreakpointWin = new NewFnctBreakpointWindow(this);
 		SaveDumpAsWin = new SaveDumpAsWindow(this);
 		exceptionvectortableBrowseWin = new ExceptionVectorTableBrowserWindow(this);
-		CallStackBrowseWin = new CallStackBrowserWindow(this);
+//->		CallStackBrowseWin = new CallStackBrowserWindow(this);
 		CartFilesListWin = new CartFilesListWindow(this);
 
 		mem1BrowseWin = (Memory1BrowserWindow **)calloc(vjs.nbrmemory1browserwindow, sizeof(Memory1BrowserWindow));
@@ -394,7 +394,7 @@ MainWin::MainWin(bool autoRun): running(true), powerButtonOn(false),
 	// Frame advance action
 	frameAdvanceAct = new QAction(QIcon(":/res/frame-advance.png"), tr("&Frame Advance"), this);
 	frameAdvanceAct->setShortcut(QKeySequence(tr(vjs.KBContent[KBFRAMEADVANCE].KBSettingValue)));
-	frameAdvanceAct->setShortcutContext(Qt::ApplicationShortcut);
+	frameAdvanceAct->setShortcutContext(Qt::ApplicationShortcut);
 	frameAdvanceAct->setDisabled(true);
 	connect(frameAdvanceAct, SIGNAL(triggered()), this, SLOT(FrameAdvance()));
 
@@ -465,24 +465,24 @@ MainWin::MainWin(bool autoRun): running(true), powerButtonOn(false),
 		connect(exceptionVectorTableBrowseAct, SIGNAL(triggered()), this, SLOT(ShowExceptionVectorTableBrowserWin()));
 
 		// All watch variables window
-		allWatchBrowseAct = new QAction(QIcon(":/res/debug-watch.png"), tr("All Watch"), this);
-		allWatchBrowseAct->setStatusTip(tr("Shows all Watch browser window"));
-		connect(allWatchBrowseAct, SIGNAL(triggered()), this, SLOT(ShowAllWatchBrowserWin()));
+//->		allWatchBrowseAct = new QAction(QIcon(":/res/debug-watch.png"), tr("All Watch"), this);
+//->		allWatchBrowseAct->setStatusTip(tr("Shows all Watch browser window"));
+//->		connect(allWatchBrowseAct, SIGNAL(triggered()), this, SLOT(ShowAllWatchBrowserWin()));
 
 		// Local variables window
-		LocalBrowseAct = new QAction(QIcon(":/res/debug-local.png"), tr("Locals"), this);
-		LocalBrowseAct->setStatusTip(tr("Shows Locals browser window"));
-		connect(LocalBrowseAct, SIGNAL(triggered()), this, SLOT(ShowLocalBrowserWin()));
+//->		LocalBrowseAct = new QAction(QIcon(":/res/debug-local.png"), tr("Locals"), this);
+//->		LocalBrowseAct->setStatusTip(tr("Shows Locals browser window"));
+//->		connect(LocalBrowseAct, SIGNAL(triggered()), this, SLOT(ShowLocalBrowserWin()));
 
-		// Heap (memory) allocation window
-		heapallocatorBrowseAct = new QAction(QIcon(""), tr("Heap allocator"), this);
-		heapallocatorBrowseAct->setStatusTip(tr("Shows the heap allocator browser window"));
-		connect(heapallocatorBrowseAct, SIGNAL(triggered()), this, SLOT(ShowHeapAllocatorBrowserWin()));
+//->		// Heap (memory) allocation window
+//->		heapallocatorBrowseAct = new QAction(QIcon(""), tr("Heap allocator"), this);
+//->		heapallocatorBrowseAct->setStatusTip(tr("Shows the heap allocator browser window"));
+//->		connect(heapallocatorBrowseAct, SIGNAL(triggered()), this, SLOT(ShowHeapAllocatorBrowserWin()));
 
 		// Call stack window
-		CallStackBrowseAct = new QAction(QIcon(":/res/debug-callstack.png"), tr("Call Stack"), this);
-		CallStackBrowseAct->setStatusTip(tr("Shows Call Stack browser window"));
-		connect(CallStackBrowseAct, SIGNAL(triggered()), this, SLOT(ShowCallStackBrowserWin()));
+//->		CallStackBrowseAct = new QAction(QIcon(":/res/debug-callstack.png"), tr("Call Stack"), this);
+//->		CallStackBrowseAct->setStatusTip(tr("Shows Call Stack browser window"));
+//->		connect(CallStackBrowseAct, SIGNAL(triggered()), this, SLOT(ShowCallStackBrowserWin()));
 
 		// Cart files list
 		CartFilesListAct = new QAction(QIcon(""), tr("Directory and files"), this);
@@ -611,14 +611,14 @@ MainWin::MainWin(bool autoRun): running(true), powerButtonOn(false),
 			debugWindowOutputMenu->addAction(VideoOutputAct);
 			debugWindowsMenu->addSeparator();
 			debugWindowsWatchMenu = debugWindowsMenu->addMenu(tr("&Watch"));
-			debugWindowsWatchMenu->addAction(allWatchBrowseAct);
-			debugWindowsMenu->addAction(LocalBrowseAct);
-			debugWindowsMenu->addSeparator();
-			debugWindowsMenu->addAction(CallStackBrowseAct);
-			debugWindowsMenu->addSeparator();
+//->			debugWindowsWatchMenu->addAction(allWatchBrowseAct);
+//->			debugWindowsMenu->addAction(LocalBrowseAct);
+//->			debugWindowsMenu->addSeparator();
+//->			debugWindowsMenu->addAction(CallStackBrowseAct);
+//->			debugWindowsMenu->addSeparator();
 			debugWindowsMemoryMenu = debugWindowsMenu->addMenu(tr("&Memory"));
-			debugWindowsMemoryMenu->addAction(heapallocatorBrowseAct);
-			debugWindowsMemoryMenu->addSeparator();
+//->			debugWindowsMemoryMenu->addAction(heapallocatorBrowseAct);
+//->			debugWindowsMemoryMenu->addSeparator();
 			for (int i = 0; i < vjs.nbrmemory1browserwindow; i++)
 			{
 				debugWindowsMemoryMenu->addAction(mem1BrowseAct[i]);
@@ -674,7 +674,7 @@ MainWin::MainWin(bool autoRun): running(true), powerButtonOn(false),
 	helpMenu = menuBar()->addMenu(tr("&Help"));
 	helpMenu->addAction(helpAct);
 	helpMenu->addAction(aboutAct);
-	
+
 #if defined(SAVESTATEPATCH_PvtLewis)
 	toolsMenu = menuBar()->addMenu(tr("&Tools"));
 	dumpAct = new QAction(QIcon(":/res/software.png"), tr("&Dump Save State..."), this);
@@ -1023,7 +1023,7 @@ void MainWin::SyncUI(void)
 }
 
 
-// 
+//
 void MainWin::SelectdasmtabWidget(const int Index)
 {
 	// check sources tab
@@ -2115,7 +2115,7 @@ void MainWin::ToggleFullScreen(void)
 }
 
 
-// 
+//
 void MainWin::ShowExceptionVectorTableBrowserWin(void)
 {
 	exceptionvectortableBrowseWin->show();
@@ -2123,34 +2123,34 @@ void MainWin::ShowExceptionVectorTableBrowserWin(void)
 }
 
 
-// 
-void MainWin::ShowLocalBrowserWin(void)
-{
-	LocalBrowseWin->show();
-	LocalBrowseWin->RefreshContents();
-}
+//
+//->void MainWin::ShowLocalBrowserWin(void)
+//->{
+//->	LocalBrowseWin->show();
+//->	LocalBrowseWin->RefreshContents();
+//->}
 
 
-// 
-void MainWin::ShowCallStackBrowserWin(void)
-{
-	CallStackBrowseWin->show();
-	CallStackBrowseWin->RefreshContents();
-}
+//
+//->void MainWin::ShowCallStackBrowserWin(void)
+//->{
+//->	CallStackBrowseWin->show();
+//->	CallStackBrowseWin->RefreshContents();
+//->}
 
 
-void MainWin::ShowAllWatchBrowserWin(void)
-{
-	allWatchBrowseWin->show();
-	allWatchBrowseWin->RefreshContents();
-}
+//->void MainWin::ShowAllWatchBrowserWin(void)
+//->{
+//->	allWatchBrowseWin->show();
+//->	allWatchBrowseWin->RefreshContents();
+//->}
 
 
-void MainWin::ShowHeapAllocatorBrowserWin(void)
-{
-	heapallocatorBrowseWin->show();
-	heapallocatorBrowseWin->RefreshContents();
-}
+//->void MainWin::ShowHeapAllocatorBrowserWin(void)
+//->{
+//->	heapallocatorBrowseWin->show();
+//->	heapallocatorBrowseWin->RefreshContents();
+//->}
 
 
 void MainWin::ShowROMCartBrowserWin(void)
@@ -2240,7 +2240,7 @@ void	MainWin::ShowDasmWin(void)
 #endif
 
 
-// 
+//
 void MainWin::ShowVideoOutputWin(void)
 {
 	//VideoOutputWindowCentrale = mainWindowCentrale->addSubWindow(videoWidget);
@@ -2420,7 +2420,7 @@ void MainWin::ReadSettings(void)
 	WriteLog("Read setting = Done\n");
 
 	ReadProfiles(&settings);
-	DBGManager_SourceFileSearchPathsSet(vjs.sourcefilesearchPaths);
+//->	DBGManager_SourceFileSearchPathsSet(vjs.sourcefilesearchPaths);
 }
 
 
@@ -2458,7 +2458,7 @@ void MainWin::ReadUISettings(void)
 	pos = settings.value("emuStatusWinPos", QPoint(200, 200)).toPoint();
 	emuStatusWin->move(pos);
 	settings.value("emuStatusWinIsVisible", false).toBool() ? ShowEmuStatusWin() : void();
-	
+
 	// Alpine debug UI information (also needed by the Debugger)
 	if (vjs.hardwareTypeAlpine || vjs.softTypeDebugger)
 	{
@@ -2532,25 +2532,25 @@ void MainWin::ReadUISettings(void)
 		DSPDasmWin->move(pos);
 #endif
 		// All watch browser UI information
-		pos = settings.value("allWatchBrowseWinPos", QPoint(200, 200)).toPoint();
-		allWatchBrowseWin->move(pos);
-		settings.value("allWatchBrowseWinIsVisible", false).toBool() ? ShowAllWatchBrowserWin() : void();
-		size = settings.value("allWatchBrowseWinSize", QSize(400, 400)).toSize();
-		allWatchBrowseWin->resize(size);
+//->		pos = settings.value("allWatchBrowseWinPos", QPoint(200, 200)).toPoint();
+//->		allWatchBrowseWin->move(pos);
+//->		settings.value("allWatchBrowseWinIsVisible", false).toBool() ? ShowAllWatchBrowserWin() : void();
+//->		size = settings.value("allWatchBrowseWinSize", QSize(400, 400)).toSize();
+//->		allWatchBrowseWin->resize(size);
 
 		// Local browser UI information
-		pos = settings.value("LocalBrowseWinPos", QPoint(200, 200)).toPoint();
-		LocalBrowseWin->move(pos);
-		settings.value("LocalBrowseWinIsVisible", false).toBool() ? ShowLocalBrowserWin() : void();
-		size = settings.value("LocalBrowseWinSize", QSize(400, 400)).toSize();
-		LocalBrowseWin->resize(size);
+//->		pos = settings.value("LocalBrowseWinPos", QPoint(200, 200)).toPoint();
+//->		LocalBrowseWin->move(pos);
+//->		settings.value("LocalBrowseWinIsVisible", false).toBool() ? ShowLocalBrowserWin() : void();
+//->		size = settings.value("LocalBrowseWinSize", QSize(400, 400)).toSize();
+//->		LocalBrowseWin->resize(size);
 
-		// Heap memory allocation browser UI information
-		pos = settings.value("heapallocatorBrowseWinPos", QPoint(200, 200)).toPoint();
-		heapallocatorBrowseWin->move(pos);
-		settings.value("heapallocatorBrowseWinIsVisible", false).toBool() ? ShowHeapAllocatorBrowserWin() : void();
-		size = settings.value("heapallocatorBrowseWinSize", QSize(400, 400)).toSize();
-		heapallocatorBrowseWin->resize(size);
+//->		// Heap memory allocation browser UI information
+//->		pos = settings.value("heapallocatorBrowseWinPos", QPoint(200, 200)).toPoint();
+//->		heapallocatorBrowseWin->move(pos);
+//->		settings.value("heapallocatorBrowseWinIsVisible", false).toBool() ? ShowHeapAllocatorBrowserWin() : void();
+//->		size = settings.value("heapallocatorBrowseWinSize", QSize(400, 400)).toSize();
+//->		heapallocatorBrowseWin->resize(size);
 
 		// Exception Vector Table UI Information
 		pos = settings.value("exceptionVectorTableBrowseWinPos", QPoint(200, 200)).toPoint();
@@ -2560,11 +2560,11 @@ void MainWin::ReadUISettings(void)
 		exceptionvectortableBrowseWin->resize(size);
 
 		// Call Stack browser UI information
-		pos = settings.value("CallStackBrowseWinPos", QPoint(200, 200)).toPoint();
-		CallStackBrowseWin->move(pos);
-		settings.value("CallStackBrowseWinIsVisible", false).toBool() ? ShowCallStackBrowserWin() : void();
-		size = settings.value("CallStackBrowseWinSize", QSize(400, 400)).toSize();
-		CallStackBrowseWin->resize(size);
+//->		pos = settings.value("CallStackBrowseWinPos", QPoint(200, 200)).toPoint();
+//->		CallStackBrowseWin->move(pos);
+//->		settings.value("CallStackBrowseWinIsVisible", false).toBool() ? ShowCallStackBrowserWin() : void();
+//->		size = settings.value("CallStackBrowseWinSize", QSize(400, 400)).toSize();
+//->		CallStackBrowseWin->resize(size);
 
 		// cartridge directory and files UI information
 		pos = settings.value("CartFilesListWinPos", QPoint(200, 200)).toPoint();
@@ -2665,7 +2665,7 @@ void MainWin::WriteSettings(void)
 	settings.setValue("showUnknownSoftware", allowUnknownSoftware);
 	settings.setValue("useFastBlitter", vjs.useFastBlitter);
 
-	// write the exceptions settings 
+	// write the exceptions settings
 	settings.setValue("writeROM", vjs.allowWritesToROM);
 	settings.setValue("M68KExceptionCatch", vjs.allowM68KExceptionCatch);
 	settings.setValue("WriteUnknownLocation", vjs.allowWritesToUnknownLocation);
@@ -2745,7 +2745,7 @@ void MainWin::WriteSettings(void)
 #endif
 
 	WriteProfiles(&settings);
-	DBGManager_SourceFileSearchPathsSet(vjs.sourcefilesearchPaths);
+//->	DBGManager_SourceFileSearchPathsSet(vjs.sourcefilesearchPaths);
 }
 
 
@@ -2758,7 +2758,7 @@ void MainWin::WriteUISettings(void)
 	// Point on the emulator settings
 	QSettings settings("Underground Software", "Virtual Jaguar");
 	settings.beginGroup("ui");
-	
+
 	// Emulator UI information
 	settings.setValue("pos", pos());
 	settings.setValue("size", size());
@@ -2770,7 +2770,7 @@ void MainWin::WriteUISettings(void)
 	// Common UI information
 	settings.setValue("emuStatusWinPos", emuStatusWin->pos());
 	settings.setValue("emuStatusWinIsVisible", emuStatusWin->isVisible());
-	
+
 	// Alpine debug UI information (also needed by the Debugger)
 	if (vjs.hardwareTypeAlpine || vjs.softTypeDebugger)
 	{
@@ -2817,21 +2817,21 @@ void MainWin::WriteUISettings(void)
 		settings.setValue("GPUDasmWinPos", GPUDasmWin->pos());
 		settings.setValue("DSPDasmWinPos", DSPDasmWin->pos());
 #endif
-		settings.setValue("allWatchBrowseWinPos", allWatchBrowseWin->pos());
-		settings.setValue("allWatchBrowseWinIsVisible", allWatchBrowseWin->isVisible());
-		settings.setValue("allWatchBrowseWinSize", allWatchBrowseWin->size());
-		settings.setValue("LocalBrowseWinPos", LocalBrowseWin->pos());
-		settings.setValue("LocalBrowseWinIsVisible", LocalBrowseWin->isVisible());
-		settings.setValue("LocalBrowseWinSize", LocalBrowseWin->size());
-		settings.setValue("heapallocatorBrowseWinPos", heapallocatorBrowseWin->pos());
-		settings.setValue("heapallocatorBrowseWinIsVisible", heapallocatorBrowseWin->isVisible());
-		settings.setValue("heapallocatorBrowseWinSize", heapallocatorBrowseWin->size());
+//->		settings.setValue("allWatchBrowseWinPos", allWatchBrowseWin->pos());
+//->		settings.setValue("allWatchBrowseWinIsVisible", allWatchBrowseWin->isVisible());
+//->		settings.setValue("allWatchBrowseWinSize", allWatchBrowseWin->size());
+//->		settings.setValue("LocalBrowseWinPos", LocalBrowseWin->pos());
+//->		settings.setValue("LocalBrowseWinIsVisible", LocalBrowseWin->isVisible());
+//->		settings.setValue("LocalBrowseWinSize", LocalBrowseWin->size());
+//->		settings.setValue("heapallocatorBrowseWinPos", heapallocatorBrowseWin->pos());
+//->		settings.setValue("heapallocatorBrowseWinIsVisible", heapallocatorBrowseWin->isVisible());
+//->		settings.setValue("heapallocatorBrowseWinSize", heapallocatorBrowseWin->size());
 		settings.setValue("exceptionVectorTableBrowseWinPos", exceptionvectortableBrowseWin->pos());
 		settings.setValue("exceptionVectorTableBrowseWinIsVisible", exceptionvectortableBrowseWin->isVisible());
 		settings.setValue("exceptionVectorTableBrowseWinSize", exceptionvectortableBrowseWin->size());
-		settings.setValue("CallStackBrowseWinPos", CallStackBrowseWin->pos());
-		settings.setValue("CallStackBrowseWinIsVisible", CallStackBrowseWin->isVisible());
-		settings.setValue("CallStackBrowseWinSize", CallStackBrowseWin->size());
+//->		settings.setValue("CallStackBrowseWinPos", CallStackBrowseWin->pos());
+//->		settings.setValue("CallStackBrowseWinIsVisible", CallStackBrowseWin->isVisible());
+//->		settings.setValue("CallStackBrowseWinSize", CallStackBrowseWin->size());
 		settings.setValue("BreakpointsWinPos", BreakpointsWin->pos());
 		settings.setValue("BreakpointsWinIsVisible", BreakpointsWin->isVisible());
 		settings.setValue("BreakpointsWinSize", BreakpointsWin->size());
@@ -2879,7 +2879,7 @@ void MainWin::AlpineRefreshWindows(void)
 }
 
 
-// 
+//
 void MainWin::CommonResetWindows(void)
 {
 }
@@ -2907,8 +2907,8 @@ void MainWin::DebuggerResetWindows(void)
 	if (vjs.softTypeDebugger)
 	{
 		FilesrcListWin->Reset();
-		allWatchBrowseWin->Reset();
-		heapallocatorBrowseWin->Reset();
+//->		allWatchBrowseWin->Reset();
+//->		heapallocatorBrowseWin->Reset();
 		BreakpointsWin->Reset();
 		CartFilesListWin->Reset();
 		SourcesWin->Reset();
@@ -2931,7 +2931,7 @@ void MainWin::ViewRefreshWindows(void)
 }
 
 
-// 
+//
 void MainWin::RefreshWindows(void)
 {
 	DebuggerRefreshWindows();
@@ -2950,10 +2950,10 @@ void MainWin::DebuggerRefreshWindows(void)
 		m68kDasmWin->RefreshContents();
 		GPUDasmWin->RefreshContents();
 		DSPDasmWin->RefreshContents();
-		allWatchBrowseWin->RefreshContents();
-		LocalBrowseWin->RefreshContents();
-		CallStackBrowseWin->RefreshContents();
-		heapallocatorBrowseWin->RefreshContents();
+//->		allWatchBrowseWin->RefreshContents();
+//->		LocalBrowseWin->RefreshContents();
+//->		CallStackBrowseWin->RefreshContents();
+//->		heapallocatorBrowseWin->RefreshContents();
 		BreakpointsWin->RefreshContents();
 		for (size_t i = 0; i < vjs.nbrmemory1browserwindow; i++)
 		{
@@ -2982,4 +2982,3 @@ void MainWin::MakeScreenshot(void)
 	screenshot = videoWidget->grabFrameBuffer();
 	screenshot.save((char *)Text, "JPG", 100);
 }
-

@@ -16,13 +16,13 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include "DBGManager.h"
+//->#include "DBGManager.h"
 #include "debugger/SourceCWin.h"
 #include "debugger/SourcesWin.h"
 #include "m68000/m68kinterface.h"
 
 
-// 
+//
 SourcesWindow::SourcesWindow(QWidget * parent/*= 0*/) : QWidget(parent, Qt::Dialog),
 layout(new QVBoxLayout),
 sourcestabWidget(new QTabWidget),
@@ -79,6 +79,7 @@ void SourcesWindow::Init(void)
 	char *Ptr, *Ptr1;
 
 	// get number of sources
+        #if 0
 	NbSourcesInfos = DBGManager_GetNbSources();
 	if (NbSourcesInfos)
 	{
@@ -106,6 +107,7 @@ void SourcesWindow::Init(void)
 		}
 	}
 	else
+          #endif
 	{
 		// no source files exist
 		sourcesinfostab = NULL;
@@ -116,6 +118,7 @@ void SourcesWindow::Init(void)
 // Get the tracing status
 bool SourcesWindow::GetTraceStatus(void)
 {
+  #if 0
 	if (NbSourcesInfos)
 	{
 		switch (sourcesinfostab[CurrentTab].Language)
@@ -128,7 +131,7 @@ bool SourcesWindow::GetTraceStatus(void)
 			break;
 		}
 	}
-
+#endif
 	return false;
 }
 
@@ -138,7 +141,7 @@ bool SourcesWindow::GetTraceStatus(void)
 bool SourcesWindow::CheckChangeLine(void)
 {
 	size_t NumLine;
-
+#if 0
 	// get the line number based on the current M68K PC address
 	if (NumLine = DBGManager_GetNumLineFromAdr(m68k_get_reg(NULL, M68K_REG_PC), DBG_NO_TAG))
 	{
@@ -156,7 +159,7 @@ bool SourcesWindow::CheckChangeLine(void)
 			OldCurrentNumLineSrc = 0;
 		}
 	}
-
+#endif
 	return false;
 }
 
@@ -166,6 +169,7 @@ bool SourcesWindow::CheckChangeLine(void)
 // Set a unique tab for unavailable source code
 void SourcesWindow::RefreshContents(void)
 {
+          #if 0
 	size_t m68kPC = m68k_get_reg(NULL, M68K_REG_PC);
 	int index = 0;
 	size_t i;
@@ -213,6 +217,7 @@ void SourcesWindow::RefreshContents(void)
 			sourcestabWidget->setCurrentIndex(indexErrorTab);
 		}
 	}
+        #endif
 }
 
 
@@ -267,7 +272,7 @@ void SourcesWindow::Reset(void)
 }
 
 
-// 
+//
 void SourcesWindow::Close(void)
 {
 	Reset();

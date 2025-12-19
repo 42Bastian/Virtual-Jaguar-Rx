@@ -56,14 +56,17 @@ CXXFLAGS += $(shell pkg-config --cflags Qt5Widgets)
 LDFLAGS += $(shell pkg-config --libs Qt5Widgets)
 endif
 
+CFLAGS+= -I$(QTDIR)/include -I/opt/homebrew/include/libelf
+CXXFLAGS+= -I$(QTDIR)/include -I/opt/homebrew/include/libelf
+
 all: prepare virtualjaguar
-	@echo -e "\033[01;33m***\033[00;32m Success!\033[00m"
+	@printf "\033[01;33m***\033[00;32m Success!\033[00m\n"
 
 obj:
 	@mkdir obj
 
 prepare: obj
-	@echo -e "\033[01;33m***\033[00;32m Preparing to compile Virtual Jaguar Rx...\033[00m"
+	@printf "\033[01;33m***\033[00;32m Preparing to compile Virtual Jaguar Rx...\033[00m\n"
 	@echo "#define VJ_RELEASE_VERSION \"v2.1.3\"" > src/version.h
 	@echo "#define VJ_RELEASE_SUBVERSION \"Final\"" >> src/version.h
 	@echo "#define VJ_REMOVE_DEV_CODE" >> src/version.h
@@ -71,23 +74,23 @@ prepare: obj
 #	@echo "#define VJ_RELEASE_SUBVERSION \"2.1.4 Prerelease\"" >> src/version.h
 
 virtualjaguar: sources libs makefile-qt
-	@echo -e "\033[01;33m***\033[00;32m Making Virtual Jaguar Rx GUI...\033[00m"
+	@printf "\033[01;33m***\033[00;32m Making Virtual Jaguar Rx GUI...\033[00m\n"
 	$(Q)$(MAKE) -f makefile-qt CROSS=$(CROSS) V="$(V)"
 
 makefile-qt: virtualjaguar.pro
-	@echo -e "\033[01;33m***\033[00;32m Creating Qt makefile...\033[00m"
+	@printf "\033[01;33m***\033[00;32m Creating Qt makefile...\033[00m\n"
 	$(Q)$(CROSS)qmake $(QMAKE_EXTRA) virtualjaguar.pro -o makefile-qt
 
 libs: obj/libm68k.a obj/libjaguarcore.a
-	@echo -e "\033[01;33m***\033[00;32m Libraries successfully made.\033[00m"
+	@printf "\033[01;33m***\033[00;32m Libraries successfully made.\033[00m\n"
 
 obj/libm68k.a: src/m68000/Makefile sources
-	@echo -e "\033[01;33m***\033[00;32m Making Customized UAE 68K Core...\033[00m"
+	@printf "\033[01;33m***\033[00;32m Making Customized UAE 68K Core...\033[00m\n"
 	$(Q)$(MAKE) -C src/m68000 CROSS=$(CROSS) CFLAGS="$(CFLAGS)" V="$(V)"
 	$(Q)cp src/m68000/obj/libm68k.a obj/
 
 obj/libjaguarcore.a: jaguarcore.mak sources
-	@echo -e "\033[01;33m***\033[00;32m Making Virtual Jaguar core...\033[00m"
+	@printf "\033[01;33m***\033[00;32m Making Virtual Jaguar core...\033[00m\n"
 	$(Q)$(MAKE) -f jaguarcore.mak CROSS=$(CROSS) CFLAGS="$(CFLAGS)" CXXFLAGS="$(CXXFLAGS)" V="$(V)"
 
 sources: src/*.h src/*.cpp src/m68000/*.c src/m68000/*.h

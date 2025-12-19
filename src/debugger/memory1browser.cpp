@@ -16,7 +16,7 @@
 
 #include "memory1browser.h"
 #include "memory.h"
-#include "debugger/DBGManager.h"
+//DBGManager.h
 #include "settings.h"
 
 
@@ -192,6 +192,7 @@ void Memory1BrowserWindow::GoToAddress(void)
 		}
 		else
 		{
+#if 0
 			// get the address from the symbol's name
 			if (!(newmemBase = DBGManager_GetAdrFromSymbolName(newAddress.toLatin1().data())))
 			{
@@ -207,6 +208,7 @@ void Memory1BrowserWindow::GoToAddress(void)
 				}
 			}
 			else
+#endif
 			{
 				ok = true;
 			}

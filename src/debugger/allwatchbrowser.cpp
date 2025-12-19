@@ -32,7 +32,7 @@
 
 #include "debugger/allwatchbrowser.h"
 #include "memory.h"
-#include "debugger/DBGManager.h"
+\anager.h"
 
 
 // 

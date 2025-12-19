@@ -33,7 +33,7 @@
 #include "version.h"
 #include <iostream>
 #include <cstdio>
-#include "debugger/DBGManager.h"
+//->\anager.h"
 
 // Apparently on win32, SDL is hijacking main from Qt. So let's do this:
 #if defined (__GCCWIN32__) || defined (_MSC_VER)
@@ -117,12 +117,12 @@ int main(int argc, char * argv[])
 	else
 	{
 		WriteLog("VJ: SDL (joystick, audio) successfully initialized.\n");
-		DBGManager_Init();
+//->		DBGManager_Init();
 		App app(argc, argv);					// Declare an instance of the application
 		Gamepad::AllocateJoysticks();
 		AutoConnectProfiles();
 		retVal = app.exec();					// And run it!
-		DBGManager_Close();
+//->		DBGManager_Close();
 		Gamepad::DeallocateJoysticks();
 
 		// Free SDL components last...!
@@ -167,7 +167,7 @@ App::App(int & argc, char * argv[]): QApplication(argc, argv)
 
 
 //
-// Here we parse out stuff that needs to be looked at *before* we construct the 
+// Here we parse out stuff that needs to be looked at *before* we construct the
 // App object.
 //
 bool ParseCommandLine(int argc, char * argv[])
@@ -412,4 +412,3 @@ void ParseOptions(int argc, char * argv[])
 	char alpineROMPath[MAX_PATH];
 	char absROMPath[MAX_PATH];
 #endif
-

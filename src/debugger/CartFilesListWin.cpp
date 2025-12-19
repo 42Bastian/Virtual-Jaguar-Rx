@@ -20,7 +20,7 @@
 #include "debugger/CartFilesListWin.h"
 #include "memory.h"
 #include "settings.h"
-#include "debugger/DBGManager.h"
+//DBGManager.h
 
 
 //
@@ -171,10 +171,11 @@ size_t CartFilesListWindow::GetNbrFiles(void)
 {
 	switch (CartDirType)
 	{
+#if 0
 	case CFL_OSJAGTYPE:
 		return ((DBGManager_GetAdrFromSymbolName((char *)"OSJAG_Directory_End") - DBGManager_GetAdrFromSymbolName((char *)"OSJAG_Directory_Deb"))) / sizeof(long);
 		break;
-
+#endif
 	default:
 		return 0;
 		break;
@@ -185,11 +186,13 @@ size_t CartFilesListWindow::GetNbrFiles(void)
 // Get cartridge directory type
 size_t CartFilesListWindow::GetDirType(void)
 {
+  #if 0
 	if (DBGManager_GetAdrFromSymbolName((char *)"OSJAG_Directory"))
 	{
 		return CFL_OSJAGTYPE;
 	}
 	else
+          #endif
 	{
 		return CFL_NOTYPE;
 	}
@@ -204,6 +207,7 @@ void CartFilesListWindow::GetFileInfos(CARTDIRINFO *Ptr, size_t index)
 
 	switch (CartDirType)
 	{
+#if 0
 	case CFL_OSJAGTYPE:
 		Offset = DBGManager_GetAdrFromSymbolName((char *)"OSJAG_Directory_Deb") + (index * sizeof(long));
 		Adr = (OSJAGDir *)&jagMemSpace[Offset = GET32(jagMemSpace, Offset)];
@@ -219,7 +223,7 @@ void CartFilesListWindow::GetFileInfos(CARTDIRINFO *Ptr, size_t index)
 		Ptr->PtrDataFile = GET32(jagMemSpace, Offset);
 		Ptr->SizeFile = GET32(jagMemSpace, (Offset + sizeof(long)));
 		break;
-
+#endif
 	default:
 		break;
 	}
@@ -255,7 +259,7 @@ void *CartFilesListWindow::CreateInfos(void)
 void CartFilesListWindow::UpdateInfos(void)
 {
 	size_t Offset;
-
+#if 0
 	for (int i = 0; i < CartNbrFiles; i++)
 	{
 		// Check if file validity (exitence)
@@ -294,6 +298,7 @@ void CartFilesListWindow::UpdateInfos(void)
 			}
 		}
 	}
+        #endif
 }
 
 
@@ -359,7 +364,7 @@ void *CartFilesListWindow::AddItem(char *ItemName, size_t ItemPos)
 }
 
 
-// 
+//
 void CartFilesListWindow::keyPressEvent(QKeyEvent * e)
 {
 	if (e->key() == Qt::Key_Escape)

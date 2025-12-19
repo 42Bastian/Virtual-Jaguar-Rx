@@ -15,10 +15,10 @@
 
 #include <stdlib.h>
 #include <string.h>
-#include "libelf.h"
-#include "gelf.h"
+//->#include <libelf/libelf.h>
+//#include "gelf.h"
 #include "log.h"
-#include "ELFManager.h"
+//->#include "ELFManager.h"
 
 
 typedef enum {
@@ -134,7 +134,7 @@ HWLABELTab	HWLABELTabSectionType[] =	{
 	{	0xF02284, "B_I1", "Intensity 1", HWLABEL_32BITS, (HWLABEL_W | HWLABEL_O) },
 	{	0xF02288, "B_I0", "Intensity 0", HWLABEL_32BITS, (HWLABEL_W | HWLABEL_O) },
 	{	0xF0228C, "B_Z3", "Z 3", HWLABEL_32BITS, (HWLABEL_W | HWLABEL_O) },
-	{	0xF02290, "B_Z2", "Z 2", HWLABEL_32BITS, (HWLABEL_W | HWLABEL_O) },
+#	{	0xF02290, "B_Z2", "Z 2", HWLABEL_32BITS, (HWLABEL_W | HWLABEL_O) },
 	{	0xF02294, "B_Z1", "Z 1", HWLABEL_32BITS, (HWLABEL_W | HWLABEL_O) },
 	{	0xF02298, "B_Z0", "Z 0", HWLABEL_32BITS, (HWLABEL_W | HWLABEL_O) },
 // GPU Ram base
@@ -212,4 +212,3 @@ char *HWLABELManager_GetSymbolnameFromAdr(size_t Adr)
 	//while ((HWLABELTabSectionType[i].HWLABELAdr != Adr) && (HWLABELTabSectionType[i++].HWLABELAdr != (size_t)-1));
 	//return (char *)HWLABELTabSectionType[i].HWLABELSymbolName;
 }
-

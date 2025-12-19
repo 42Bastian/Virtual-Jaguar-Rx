@@ -20,9 +20,9 @@
 #include <string.h>
 #include <sys/types.h>
 #include <sys/stat.h>
-#include "libelf.h"
-#include "gelf.h"
-#include "libdwarf.h"
+#include <libelf/libelf.h>
+#include <gelf.h>
+#include <libdwarf-2/libdwarf.h>
 #include "log.h"
 #include "ELFManager.h"
 #include "DWARFManager.h"

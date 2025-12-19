@@ -22,7 +22,7 @@
 
 // To Do
 // To use pointers instead of arrays usage (originally done to check if values are set at the right places)
-// 
+//
 
 
 #include <stdlib.h>
@@ -32,8 +32,8 @@
 #include <time.h>
 #include <sys/types.h>
 #include <sys/stat.h>
-#include "libdwarf.h"
-#include "dwarf.h"
+#include <libdwarf-2/libdwarf.h>
+#include <libdwarf-2/dwarf.h>
 #include "LEB128.h"
 #include "DWARFManager.h"
 
@@ -264,6 +264,7 @@ bool DWARFManager_Close(void)
 }
 
 
+/*
 // Dwarf manager Elf init
 int	DWARFManager_ElfInit(Elf *ElfPtr, struct stat FileElfInfo)
 {
@@ -299,7 +300,7 @@ bool DWARFManager_ElfClose(void)
 		return	true;
 	}
 }
-
+*/
 
 // Dwarf manager Compilation Units close
 void DWARFManager_CloseDMI(void)
@@ -611,7 +612,7 @@ void DWARFManager_InitDMI(void)
 													if (PtrCU[NbCU].PtrLoadSrc = Ptr = Ptr1 = (char *)calloc(1, (PtrCU[NbCU].SizeLoadSrc + 2)))
 													{
 														// read whole file
-#if defined(_WIN32)	&& defined(_MSC_VER)													
+#if defined(_WIN32)	&& defined(_MSC_VER)
 														if (fread_s(PtrCU[NbCU].PtrLoadSrc, PtrCU[NbCU].SizeLoadSrc, PtrCU[NbCU].SizeLoadSrc, 1, SrcFile) != 1)
 #else
 														if (fread(PtrCU[NbCU].PtrLoadSrc, PtrCU[NbCU].SizeLoadSrc, 1, SrcFile) != 1)
@@ -843,7 +844,7 @@ void DWARFManager_InitDMI(void)
 												{
 													switch (return_attr)
 													{
-														// 
+														//
 													case DW_AT_sibling:
 														break;
 
@@ -1391,7 +1392,7 @@ void DWARFManager_InitDMI(void)
 
 			++NbCU;
 		}
-	} 
+	}
 }
 
 
@@ -2225,7 +2226,7 @@ size_t DWARFManager_GetSrcNbListPtrFromIndex(size_t Index, bool Used)
 
 
 // Get text source line number list pointer from source index
-// Return NULL for the text source used list 
+// Return NULL for the text source used list
 size_t *DWARFManager_GetSrcNumLinesPtrFromIndex(size_t Index, bool Used)
 {
 	if (Used)
@@ -2240,7 +2241,7 @@ size_t *DWARFManager_GetSrcNumLinesPtrFromIndex(size_t Index, bool Used)
 
 
 // Get text source list pointers from source index
-// Return NULL for the text source used list 
+// Return NULL for the text source used list
 char **DWARFManager_GetSrcListPtrFromIndex(size_t Index, bool Used)
 {
 	if (!Used)
@@ -2338,4 +2339,3 @@ char *DWARFManager_GetNumSourceFilename(size_t Index)
 {
 	return (PtrCU[Index].PtrSourceFilename);
 }
-

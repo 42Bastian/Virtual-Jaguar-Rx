@@ -16,7 +16,7 @@
 
 #include "debugger/BreakpointsWin.h"
 #include "jaguar.h"
-#include "debugger/DBGManager.h"
+//->\anager.h"
 
 
 //
@@ -66,7 +66,7 @@ layout(new QVBoxLayout)
 	// Set layouts
 #ifdef BRK_REFRESHBUTTON
 	layout->addLayout(hbox1);
-#endif	
+#endif
 	setLayout(layout);
 	// Event setup
 #ifdef BRK_REFRESHBUTTON
@@ -81,7 +81,7 @@ BreakpointsWindow::~BreakpointsWindow(void)
 }
 
 
-// 
+//
 void BreakpointsWindow::UpdateInfos(void)
 {
 	char *FuncName;
@@ -98,7 +98,8 @@ void BreakpointsWindow::UpdateInfos(void)
 	{
 		strcpy(Addresse, "(null)");
 	}
-	model->setItem(0, 1, new QStandardItem(QString("%1").arg((bpmAddress1 && (FuncName = DBGManager_GetSymbolNameFromAdr(bpmAddress1))) ? FuncName : Addresse)));
+//->	model->setItem(0, 1, new QStandardItem(QString("%1").arg((bpmAddress1 && (FuncName = DBGManager_GetSymbolNameFromAdr(bpmAddress1))) ? FuncName : Addresse)));
+	model->setItem(0, 1, new QStandardItem(QString("%1").arg((bpmAddress1 && (FuncName = NULL)) ? FuncName : Addresse)));
 #ifdef BRK_HITCOUNTS
 	model->setItem(0, 2, new QStandardItem(QString("%1").arg(bpmHitCounts)));
 #endif
@@ -117,14 +118,14 @@ void BreakpointsWindow::UpdateInfos(void)
 }
 
 
-// 
+//
 void BreakpointsWindow::Reset(void)
 {
 	UpdateTable(true);
 }
 
 
-// 
+//
 void BreakpointsWindow::UpdateTable(bool refresh)
 {
 	if (refresh)
@@ -154,4 +155,3 @@ void BreakpointsWindow::keyPressEvent(QKeyEvent * e)
 		hide();
 	}
 }
-

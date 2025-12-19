@@ -15,7 +15,7 @@
 
 #include "debugger/SaveDumpAsWin.h"
 #include "jaguar.h"
-#include "debugger/DBGManager.h"
+//DBGManager.h
 #include "m68000/m68kinterface.h"
 #include "settings.h"
 
@@ -156,11 +156,13 @@ bool SaveDumpAsWindow::SelectAddress(void)
 		}
 		else
 		{
+                  #if 0
 			if (!(adr = DBGManager_GetAdrFromSymbolName(newAddress.toLatin1().data())))
 			{
 				adr = newAddress.toUInt(&ok, 10);
 			}
 			else
+                          #endif
 			{
 				ok = true;
 			}

@@ -43,7 +43,8 @@ AR      := $(CROSS)ar
 ARFLAGS := -rs
 
 SDL_CFLAGS = `$(CROSS)sdl-config --cflags`
-QT_CFLAGS = -fPIC -I/usr/include/qt5 -I/usr/include/qt5/QtOpenGL -I/usr/include/qt5/QtWidgets -I/usr/include/qt5/QtGui -I/usr/include/qt5/QtCore
+#QT_CFLAGS = -fPIC -I/usr/include/qt5 -I/usr/include/qt5/QtOpenGL -I/usr/include/qt5/QtWidgets -I/usr/include/qt5/QtGui -I/usr/include/qt5/QtCore
+QT_CFLAGS = -fPIC -I$(QTDIR)/include
 DEFINES = -D$(SYSTYPE)
 GCC_DEPS = -MMD
 
@@ -89,13 +90,13 @@ obj:
 	@mkdir obj
 
 # Library rules (might not be cross-platform compatible)
-obj/libjaguarcore.a: $(OBJS) 
+obj/libjaguarcore.a: $(OBJS)
 	$(Q)$(AR) $(ARFLAGS) obj/libjaguarcore.a $(OBJS)
 
 # Main source compilation (implicit rules)...
 
 obj/%.o: src/%.cpp
-	@echo -e "\033[01;33m***\033[00;32m Compiling $<...\033[00m"
+	@printf "\033[01;33m***\033[00;32m Compiling $<...\033[00m\n"
 	$(Q)$(CC) $(GCC_DEPS) $(CXXFLAGS) $(SDL_CFLAGS) $(QT_CFLAGS) $(DEFINES) $(INCS) -c $< -o $@
 
 -include obj/*.d

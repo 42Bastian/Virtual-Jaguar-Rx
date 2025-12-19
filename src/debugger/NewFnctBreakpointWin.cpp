@@ -19,7 +19,7 @@
 
 #include "debugger/NewFnctBreakpointWin.h"
 #include "jaguar.h"
-#include "debugger/DBGManager.h"
+//DBGManager.h"
 #include "m68000/m68kinterface.h"
 #include "settings.h"
 
@@ -99,6 +99,7 @@ void NewFnctBreakpointWindow::AddBreakpointAddress(void)
 		}
 		else
 		{
+#if 0
 			// get the address from the symbol's name
 			if (!(adr = DBGManager_GetAdrFromSymbolName(newAddress.toLatin1().data())))
 			{
@@ -114,6 +115,7 @@ void NewFnctBreakpointWindow::AddBreakpointAddress(void)
 				}
 			}
 			else
+#endif
 			{
 				ok = true;
 			}
@@ -122,12 +124,13 @@ void NewFnctBreakpointWindow::AddBreakpointAddress(void)
 		// Check validity address
 		if (ok && (adr < 0xffffff))
 		{
+#if 0
 			// Set information based on address
 			Brk.Name = DBGManager_GetSymbolNameFromAdr(adr);
 			Brk.Filename = DBGManager_GetFullSourceFilenameFromAdr(adr, NULL);
 			Brk.NumLine = DBGManager_GetNumLineFromAdr(adr, DBG_TAG_subprogram);
 			Brk.LineSrc = DBGManager_GetLineSrcFromAdrNumLine(adr, Brk.NumLine);
-
+#endif
 			// In all cases, consider address as valid
 			Brk.Adr = adr;
 

@@ -13,13 +13,13 @@
 //
 
 #include <stdlib.h>
-#include "DBGManager.h"
+//->#include "DBGManager.h"
 #include "debugger/SourceCWin.h"
 #include "debugger/SourcesWin.h"
 //#include "m68000/m68kinterface.h"
 
 
-// 
+//
 SourceCWindow::SourceCWindow(QWidget * parent/*= 0*/) : QWidget(parent, Qt::Dialog),
 layout(new QVBoxLayout),
 FileIndex(0),
@@ -106,7 +106,7 @@ void SourceCWindow::RefreshContents(void)
 		// Check visibility in the scroll bar
 		//if ((CurrentNumLineSrc > PosSlider) && ((CurrentNumLineSrc + (DeltaSlider / 2)) < MaxSlider))
 		{
-			// Set the scroll bar position 
+			// Set the scroll bar position
 			TableView->verticalScrollBar()->setSliderPosition(CurrentNumLineSrc - (DeltaSlider / 2) - 1);
 		}
 	}

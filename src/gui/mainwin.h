@@ -66,7 +66,7 @@ class CartFilesListWindow;
 class SaveDumpAsWindow;
 
 
-// 
+//
 class MainWin: public QMainWindow
 {
 	// All Qt apps require this macro for signal/slot functionality to work
@@ -118,10 +118,10 @@ class MainWin: public QMainWindow
 		void DebuggerTraceStepOver(void);
 		void DebuggerTraceStepInto(void);
 		void DebuggerRestart(void);
-		void ShowAllWatchBrowserWin(void);
-		void ShowLocalBrowserWin(void);
-		void ShowCallStackBrowserWin(void);
-		void ShowHeapAllocatorBrowserWin(void);
+//->		void ShowAllWatchBrowserWin(void);
+//->		void ShowLocalBrowserWin(void);
+//->		void ShowCallStackBrowserWin(void);
+//->		void ShowHeapAllocatorBrowserWin(void);
 		void ShowMemory1BrowserWin(int NumWin);
 		void ShowExceptionVectorTableBrowserWin(void);
 		void ShowNewFunctionBreakpointWin(void);

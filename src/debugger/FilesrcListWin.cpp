@@ -17,7 +17,7 @@
 
 #include "debugger/FilesrcListWin.h"
 //#include "memory.h"
-#include "debugger/DBGManager.h"
+//->\anager.h"
 
 
 //
@@ -104,13 +104,15 @@ size_t FilesrcListWindow::UpdateInfos(void)
 {
 	size_t Nbr, i;
 
+        Nbr = 0;
+        #if 0
 	Nbr = DBGManager_GetNbSources();
 
 	for (i = 0; i < Nbr; i++)
 	{
 		AddFilename(DBGManager_GetNumFullSourceFilename(i), rootNode, 0);
 	}
-
+#endif
 	return Nbr;
 }
 

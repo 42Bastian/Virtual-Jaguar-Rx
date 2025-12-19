@@ -19,7 +19,7 @@
 
 #include "debugger/exceptionvectortablebrowser.h"
 #include "memory.h"
-#include "debugger/DBGManager.h"
+//anager.h"
 
 
 //
@@ -116,7 +116,7 @@ ExceptionVectorTable	TabExceptionVectorTable[] =	{
 													};
 
 
-// 
+//
 ExceptionVectorTableBrowserWindow::ExceptionVectorTableBrowserWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt::Dialog),
 layout(new QVBoxLayout),
 #ifdef EV_LAYOUTTEXTS
@@ -209,7 +209,7 @@ void ExceptionVectorTableBrowserWindow::RefreshContents(void)
 }
 
 
-// 
+//
 void ExceptionVectorTableBrowserWindow::keyPressEvent(QKeyEvent * e)
 {
 	if (e->key() == Qt::Key_Escape)

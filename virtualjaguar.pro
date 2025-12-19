@@ -19,7 +19,8 @@ TARGET     = virtualjaguar
 CONFIG    += qt warn_on release
 # debug
 RESOURCES += src/gui/virtualjaguar.qrc
-LIBS      += -Lobj -Lsrc/m68000/obj -ljaguarcore -lz -lm68k -lelf -ldwarf
+LIBS      += -Lobj -Lsrc/m68000/obj -ljaguarcore -lz -lm68k
+#-lelf -ldwarf
 QT        += opengl widgets
 
 # We stuff all the intermediate crap into obj/ so it won't confuse us mere
@@ -35,7 +36,7 @@ else:macx { DEFINES += __GCCUNIX__ __THINK_STUPID__ }
 else:unix { DEFINES += __GCCUNIX__ }
 
 # SDL (to link statically on Mac)
-macx { LIBS += `sdl-config --static-libs` }
+macx { LIBS += `sdl-config --libs` }
 #else:win32 { LIBS += `$(CROSS)sdl-config --libs` }
 #else:win32 { LIBS += `$(CROSS)sdl-config --static-libs` -static-libgcc}
 else:win32 { LIBS += `$(CROSS)sdl-config --static-libs` -static -static-libgcc -static-libstdc++ }
@@ -55,6 +56,8 @@ macx  { ICON = res/vj-icon.icns }
 #       qmake)
 QMAKE_CFLAGS += `$(CROSS)sdl-config --cflags`
 QMAKE_CXXFLAGS += `$(CROSS)sdl-config --cflags`
+                QMAKE_CFLAGS+= -I$(QTDIR)/include -I/opt/homebrew/include/libelf
+QMAKE_CXXFLAGS+= -I$(QTDIR)/include -I/opt/homebrew/include -Wno-deprecated-declarations -Wno-format
 
 # Need to add libcdio stuffola (checking/including)...
 
@@ -92,7 +95,7 @@ HEADERS = \
 	src/gui/filethread.h \
 	src/gui/gamepad.h \
 	src/gui/generaltab.h \
-	src/gui/modelsbiostab.h \	
+	src/gui/modelsbiostab.h \
 	src/gui/keybindingstab.h \
 	src/gui/exceptionstab.h \
 	src/gui/glwidget.h \
@@ -115,21 +118,13 @@ HEADERS = \
 	src/debugger/DasmWin.h \
 	src/debugger/m68kDasmWin.h \
 	src/debugger/SourcesWin.h \
-	src/debugger/SourceCWin.h \
-	src/debugger/DBGManager.h \
+        src/debugger/SourceCWin.h \
 	src/debugger/DSPDasmWin.h \
 	src/debugger/GPUDasmWin.h \
-	src/debugger/HWLABELManager.h \
-	src/debugger/ELFManager.h \
-	src/debugger/allwatchbrowser.h \
-	src/debugger/localbrowser.h \
-	src/debugger/DWARFManager.h \
 	src/debugger/memory1browser.h \
-	src/debugger/heapallocatorbrowser.h \
 	src/debugger/BreakpointsWin.h \
 	src/debugger/VideoWin.h \
 	src/debugger/FilesrcListWin.h \
-	src/debugger/callstackbrowser.h \
 	src/debugger/exceptionvectortablebrowser.h \
 	src/debugger/NewFnctBreakpointWin.h \
 	src/debugger/CartFilesListWin.h \
@@ -139,8 +134,16 @@ HEADERS = \
 	src/crc32.h \
 	src/settings.h \
 	src/file.h \
-	src/LEB128.h
+        src/LEB128.h
 
+#        	src/debugger/localbrowser.h
+#        	src/debugger/allwatchbrowser.h
+#        	src/debugger/heapallocatorbrowser.h
+#        	src/debugger/callstackbrowser.h
+#        	src/debugger/HWLABELManager.h
+#        	src/debugger/DWARFManager.h
+#src/debugger/DBGManager.h
+#        	src/debugger/ELFManager.h
 SOURCES = \
 	src/gui/about.cpp \
 	src/gui/alpinetab.cpp \
@@ -177,21 +180,13 @@ SOURCES = \
 	src/debugger/m68kDasmWin.cpp \
 	src/debugger/SourcesWin.cpp \
 	src/debugger/SourceCWin.cpp \
-	src/debugger/DBGManager.cpp \
 	src/debugger/DSPDasmWin.cpp \
 	src/debugger/GPUDasmWin.cpp \
-	src/debugger/HWLABELManager.cpp \
-	src/debugger/ELFManager.cpp \
-	src/debugger/allwatchbrowser.cpp \
-	src/debugger/localbrowser.cpp \
-	src/debugger/DWARFManager.cpp \
 	src/debugger/memory1browser.cpp \
-	src/debugger/heapallocatorbrowser.cpp \
 	src/debugger/BreakpointsWin.cpp \
 	src/debugger/VideoWin.cpp \
 	src/debugger/FilesrcListWin.cpp \
 	src/debugger/exceptionvectortablebrowser.cpp \
-	src/debugger/callstackbrowser.cpp \
 	src/debugger/NewFnctBreakpointWin.cpp \
 	src/debugger/CartFilesListWin.cpp \
 	src/debugger/SaveDumpAsWin.cpp \
@@ -201,4 +196,12 @@ SOURCES = \
 	src/settings.cpp \
 	src/file.cpp \
 	src/LEB128.cpp
-		
+
+#        	src/debugger/localbrowser.cpp
+#        	src/debugger/allwatchbrowser.cpp
+#        	src/debugger/heapallocatorbrowser.cpp
+#        	src/debugger/callstackbrowser.cpp
+#        	src/debugger/HWLABELManager.cpp
+#        	src/debugger/DWARFManager.cpp
+#        	src/debugger/ELFManager.cpp
+#	src/debugger/DBGManager.cpp

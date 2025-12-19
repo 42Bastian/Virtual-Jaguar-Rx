@@ -22,7 +22,7 @@
 
 #include "debugger/callstackbrowser.h"
 #include "memory.h"
-#include "debugger/DBGManager.h"
+\anager.h"
 #include "m68000/m68kinterface.h"
 #include "settings.h"
 

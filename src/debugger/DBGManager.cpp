@@ -27,13 +27,13 @@
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
-#include "libelf.h"
-#include "gelf.h"
+//#include <libelf/libelf.h>
+//#include <gelf.h>
 #include "log.h"
-#include "ELFManager.h"
+//#include "ELFManager.h"
 #include "DWARFManager.h"
 #include "DBGManager.h"
-#include "HWLABELManager.h"
+//->#include "HWLABELManager.h"
 #include "settings.h"
 #include "memory.h"
 
@@ -158,8 +158,8 @@ void DBGManager_Init(void)
 	DBGType = DBG_NO_TYPE;
 	DBGManager_SourceFileSearchPathsInit();
 
-	// ELF initialisation 
-	ELFManager_Init();
+	// ELF initialisation
+//->	ELFManager_Init();
 	// DWARF initialisation
 	DWARFManager_Init();
 }
@@ -173,10 +173,10 @@ void DBGManager_Reset(void)
 		DWARFManager_Reset();
 	}
 
-	if ((DBGType & DBG_ELF))
-	{
-		ELFManager_Reset();
-	}
+//->	if ((DBGType & DBG_ELF))
+//->	{
+//->		ELFManager_Reset();
+//->	}
 
 	//DBGType = vjs.displayHWlabels ? DBG_HWLABEL : DBG_NO_TYPE;
 	DBGType = DBG_NO_TYPE;
@@ -191,10 +191,10 @@ void DBGManager_Close(void)
 		DWARFManager_Close();
 	}
 
-	if ((DBGType & DBG_ELF))
-	{
-		ELFManager_Close();
-	}
+//->	if ((DBGType & DBG_ELF))
+//->	{
+//->		ELFManager_Close();
+//->	}
 
 	DBGManager_SourceFileSearchPathsClose();
 	DBGType = DBG_NO_TYPE;
@@ -315,10 +315,10 @@ size_t DBGManager_GetAdrFromSymbolName(char *SymbolName)
 {
 	if (SymbolName)
 	{
-		if ((DBGType & DBG_ELF))
-		{
-			return ELFManager_GetAdrFromSymbolName(SymbolName);
-		}
+//->		if ((DBGType & DBG_ELF))
+//->		{
+//->			return ELFManager_GetAdrFromSymbolName(SymbolName);
+//->		}
 	}
 
 	return 0;
@@ -684,10 +684,10 @@ char *DBGManager_GetFunctionName(size_t Adr)
 		Symbolname = DWARFManager_GetFunctionName(Adr);
 	}
 
-	if ((DBGType & DBG_ELF) && (Symbolname == NULL))
-	{
-		Symbolname = ELFManager_GetFunctionName(Adr);
-	}
+//->	if ((DBGType & DBG_ELF) && (Symbolname == NULL))
+//->	{
+//->		Symbolname = ELFManager_GetFunctionName(Adr);
+//->	}
 
 	return	Symbolname;
 }
@@ -717,11 +717,11 @@ char *DBGManager_GetSymbolNameFromAdr(size_t Adr)
 	char *Symbolname;
 
 	//if ((DBGType & DBG_HWLABEL) || vjs.displayHWlabels)
-	if (vjs.displayHWlabels)
-	{
-		Symbolname = HWLABELManager_GetSymbolnameFromAdr(Adr);
-	}
-	else
+//->	if (vjs.displayHWlabels)
+//->	{
+//->		Symbolname = HWLABELManager_GetSymbolnameFromAdr(Adr);
+//->	}
+//->	else
 	{
 		Symbolname = NULL;
 	}
@@ -738,10 +738,10 @@ char *DBGManager_GetSymbolNameFromAdr(size_t Adr)
 			Symbolname = DWARFManager_GetSymbolnameFromAdr(Adr);
 		}
 
-		if ((DBGType & DBG_ELF) && (Symbolname == NULL))
-		{
-			Symbolname = ELFManager_GetSymbolnameFromAdr(Adr);
-		}
+//->		if ((DBGType & DBG_ELF) && (Symbolname == NULL))
+//->		{
+//->			Symbolname = ELFManager_GetSymbolnameFromAdr(Adr);
+//->		}
 	}
 
 	return	Symbolname;
@@ -890,4 +890,3 @@ size_t DBGManager_GetSrcLanguageFromIndex(size_t Index)
 
 	return	Language;
 }
-

@@ -38,11 +38,11 @@
 #include "universalhdr.h"
 #include "unzip.h"
 #include "zlib.h"
-#include "libelf.h"
-#include "gelf.h"
-#include "libdwarf.h"
-#include "debugger/ELFManager.h"
-#include "debugger/DBGManager.h"
+//->#include "libelf.h"
+//->#include "gelf.h"
+//->#include "libdwarf.h"
+//->#include "debugger/ELFManager.h"
+//->#include "debugger/DBGanager.h"
 #include "settings.h"
 
 
@@ -139,16 +139,16 @@ uint32_t JaguarLoadROM(uint8_t * &rom, char * path)
 //
 bool JaguarLoadFile(char * path)
 {
-	Elf *ElfMem;
-	GElf_Ehdr ElfEhdr, *PtrGElfEhdr;
-	Elf_Scn	*PtrElfScn;
-	Elf_Data	*PtrElfData;
-	GElf_Shdr GElfShdr, *PtrGElfShdr;
+//->	Elf *ElfMem;
+//->	GElf_Ehdr ElfEhdr, *PtrGElfEhdr;
+//->	Elf_Scn	*PtrElfScn;
+//->	Elf_Data	*PtrElfData;
+//->	GElf_Shdr GElfShdr, *PtrGElfShdr;
 	size_t NbrSect;
 	uint8_t *buffer = NULL;
 	char *NameSection;
-	size_t ElfSectionNameType;
-	int	DBGType = DBG_NO_TYPE;
+//->	size_t ElfSectionNameType;
+//->	int	DBGType = DBG_NO_TYPE;
 	bool error;
 	int err;
 	struct stat _statbuf;
@@ -170,7 +170,7 @@ bool JaguarLoadFile(char * path)
 	jaguarRunAddress = 0x802000;					// For non-BIOS runs, this is true
 	int fileType = ParseFileType(buffer, jaguarROMSize);
 	jaguarCartInserted = false;
-	DBGManager_Reset();
+//->	DBGManager_Reset();
 
 	if (fileType == JST_ROM)
 	{
@@ -197,6 +197,7 @@ WriteLog("FILE: Cartridge run address is reported as $%X...\n", jaguarRunAddress
 		SET16(jaguarMainRAM, 0x1000, 0x60FE);		// Here: bra Here
 		return true;
 	}
+#if 0
 	else if (fileType == JST_ELF32)
 	{
 		DBGType = DBG_ELF;
@@ -274,7 +275,7 @@ WriteLog("FILE: Cartridge run address is reported as $%X...\n", jaguarRunAddress
 											case ELF_debug_pubtypes_TYPE:
 											case ELF_debug_ranges_TYPE:
 											case ELF_debug_str_TYPE:
-											case ELF_debug_types_TYPE:						
+											case ELF_debug_types_TYPE:
 												break;
 
 											case ELF_stab_TYPE:
@@ -364,6 +365,7 @@ WriteLog("FILE: Cartridge run address is reported as $%X...\n", jaguarRunAddress
 			return true;
 		}
 	}
+#endif /* ELF */
 	else if (fileType == JST_ABS_TYPE1)
 	{
 		// For ABS type 1, run address == load address
@@ -739,13 +741,14 @@ uint32_t ParseFileType(uint8_t * buffer, uint32_t size)
 {
 	// Check headers first...
 
+  #if 0
 	// ELF 32bits
 	if (buffer[EI_CLASS] == ELFCLASS32)
 	{
 		if (((BigToLittleEndian16(((Elf32_Ehdr *)buffer)->e_machine) & 0xFF) == EM_68K) && (BigToLittleEndian16(((Elf32_Ehdr *)buffer)->e_type) == ET_EXEC) && (buffer[0] == ELFMAG0) && (buffer[1] == ELFMAG1) && (buffer[2] == ELFMAG2) && (buffer[3] == ELFMAG3))
 			return JST_ELF32;
 	}
-
+#endif
 	// ABS/COFF type 1
 	if (buffer[0] == 0x60 && buffer[1] == 0x1B)
 		return JST_ABS_TYPE1;
