@@ -1,4 +1,4 @@
-﻿//
+//
 // JAGUAR.CPP
 //
 // Originally by David Raingeard (Cal2)

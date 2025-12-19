@@ -394,7 +394,7 @@ MainWin::MainWin(bool autoRun): running(true), powerButtonOn(false),
 	// Frame advance action
 	frameAdvanceAct = new QAction(QIcon(":/res/frame-advance.png"), tr("&Frame Advance"), this);
 	frameAdvanceAct->setShortcut(QKeySequence(tr(vjs.KBContent[KBFRAMEADVANCE].KBSettingValue)));
-	frameAdvanceAct->setShortcutContext(Qt::ApplicationShortcut);
+	frameAdvanceAct->setShortcutContext(Qt::ApplicationShortcut);
 	frameAdvanceAct->setDisabled(true);
 	connect(frameAdvanceAct, SIGNAL(triggered()), this, SLOT(FrameAdvance()));
 
