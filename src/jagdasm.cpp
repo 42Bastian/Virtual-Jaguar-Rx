@@ -92,20 +92,20 @@ unsigned dasmjag(int dsp_type, char * bufferOut, unsigned pc)
 	{
 		case 0:		sprintf(buffer, "ADD     R%02d,R%02d", reg1, reg2);				break;
 		case 1:		sprintf(buffer, "ADDC    R%02d,R%02d", reg1, reg2);				break;
-		case 2:		sprintf(buffer, "ADDQ    $%X,R%02d", convert_zero[reg1], reg2);	break;
-		case 3:		sprintf(buffer, "ADDQT   $%X,R%02d", convert_zero[reg1], reg2);	break;
+		case 2:		sprintf(buffer, "ADDQ    #$%X,R%02d", convert_zero[reg1], reg2);	break;
+		case 3:		sprintf(buffer, "ADDQT   #$%X,R%02d", convert_zero[reg1], reg2);	break;
 		case 4:		sprintf(buffer, "SUB     R%02d,R%02d", reg1, reg2);				break;
 		case 5:		sprintf(buffer, "SUBC    R%02d,R%02d", reg1, reg2);				break;
-		case 6:		sprintf(buffer, "SUBQ    $%X,R%02d", convert_zero[reg1], reg2);	break;
-		case 7:		sprintf(buffer, "SUBQT   $%X,R%02d", convert_zero[reg1], reg2);	break;
+		case 6:		sprintf(buffer, "SUBQ    #$%X,R%02d", convert_zero[reg1], reg2);	break;
+		case 7:		sprintf(buffer, "SUBQT   #$%X,R%02d", convert_zero[reg1], reg2);	break;
 		case 8:		sprintf(buffer, "NEG     R%02d", reg2);							break;
 		case 9:		sprintf(buffer, "AND     R%02d,R%02d", reg1, reg2);				break;
 		case 10:	sprintf(buffer, "OR      R%02d,R%02d", reg1, reg2);				break;
 		case 11:	sprintf(buffer, "XOR     R%02d,R%02d", reg1, reg2);				break;
 		case 12:	sprintf(buffer, "NOT     R%02d", reg2);							break;
-		case 13:	sprintf(buffer, "BTST    $%X,R%02d", reg1, reg2);				break;
-		case 14:	sprintf(buffer, "BSET    $%X,R%02d", reg1, reg2);				break;
-		case 15:	sprintf(buffer, "BCLR    $%X,R%02d", reg1, reg2);				break;
+		case 13:	sprintf(buffer, "BTST    #$%X,R%02d", reg1, reg2);				break;
+		case 14:	sprintf(buffer, "BSET    #$%X,R%02d", reg1, reg2);				break;
+		case 15:	sprintf(buffer, "BCLR    #$%X,R%02d", reg1, reg2);				break;
 		case 16:	sprintf(buffer, "MULT    R%02d,R%02d", reg1, reg2);				break;
 		case 17:	sprintf(buffer, "IMULT   R%02d,R%02d", reg1, reg2);				break;
 		case 18:	sprintf(buffer, "IMULTN  R%02d,R%02d", reg1, reg2);				break;
@@ -114,18 +114,18 @@ unsigned dasmjag(int dsp_type, char * bufferOut, unsigned pc)
 		case 21:	sprintf(buffer, "DIV     R%02d,R%02d", reg1, reg2);				break;
 		case 22:	sprintf(buffer, "ABS     R%02d", reg2);							break;
 		case 23:	sprintf(buffer, "SH      R%02d,R%02d", reg1, reg2);				break;
-		case 24:	sprintf(buffer, "SHLQ    $%X,R%02d", 32 - reg1, reg2);	break;
-		case 25:	sprintf(buffer, "SHRQ    $%X,R%02d", convert_zero[reg1], reg2);	break;
+		case 24:	sprintf(buffer, "SHLQ    #$%X,R%02d", 32 - reg1, reg2);	break;
+		case 25:	sprintf(buffer, "SHRQ    #$%X,R%02d", convert_zero[reg1], reg2);	break;
 		case 26:	sprintf(buffer, "SHA     R%02d,R%02d", reg1, reg2);				break;
-		case 27:	sprintf(buffer, "SHARQ   $%X,R%02d", convert_zero[reg1], reg2);	break;
+		case 27:	sprintf(buffer, "SHARQ   #$%X,R%02d", convert_zero[reg1], reg2);	break;
 		case 28:	sprintf(buffer, "ROR     R%02d,R%02d", reg1, reg2);				break;
-		case 29:	sprintf(buffer, "RORQ    $%X,R%02d", convert_zero[reg1], reg2);	break;
+		case 29:	sprintf(buffer, "RORQ    #$%X,R%02d", convert_zero[reg1], reg2);	break;
 		case 30:	sprintf(buffer, "CMP     R%02d,R%02d", reg1, reg2);				break;
-		case 31:	sprintf(buffer, "CMPQ    %s,R%02d", signed_16bit((int16_t)(reg1 << 11) >> 11), reg2);break;
+		case 31:	sprintf(buffer, "CMPQ    #%s,R%02d", signed_16bit((int16_t)(reg1 << 11) >> 11), reg2);break;
 		case 32:	if (dsp_type == JAGUAR_GPU)
 						sprintf(buffer, "SAT8    R%02d", reg2);
 					else
-						sprintf(buffer, "SUBQMOD $%X,R%02d", convert_zero[reg1], reg2);
+						sprintf(buffer, "SUBQMOD #$%X,R%02d", convert_zero[reg1], reg2);
 					break;
 		case 33:	if (dsp_type == JAGUAR_GPU)
 						sprintf(buffer, "SAT16   R%02d", reg2);
@@ -133,7 +133,7 @@ unsigned dasmjag(int dsp_type, char * bufferOut, unsigned pc)
 						sprintf(buffer, "SAT16S  R%02d", reg2);
 					break;
 		case 34:	sprintf(buffer, "MOVE    R%02d,R%02d", reg1, reg2);				break;
-		case 35:	sprintf(buffer, "MOVEQ   %d,R%02d", reg1, reg2);				break;
+		case 35:	sprintf(buffer, "MOVEQ   #%d,R%02d", reg1, reg2);				break;
 		case 36:	sprintf(buffer, "MOVETA  R%02d,R%02d", reg1, reg2);				break;
 		case 37:	sprintf(buffer, "MOVEFA  R%02d,R%02d", reg1, reg2);				break;
 		case 38:	sprintf(buffer, "MOVEI   #$%X,R%02d", ROPCODE(pc) | (ROPCODE(pc+2)<<16), reg2); size = 6; break;
@@ -176,7 +176,7 @@ unsigned dasmjag(int dsp_type, char * bufferOut, unsigned pc)
 		case 63:	if (dsp_type == JAGUAR_GPU)
 						sprintf(buffer, (reg1 ? "UNPACK  R%02d" : "PACK    R%02d"), reg2);
 					else
-						sprintf(buffer, "ADDQMOD $%X,R%02d", convert_zero[reg1], reg2);
+						sprintf(buffer, "ADDQMOD #$%X,R%02d", convert_zero[reg1], reg2);
 					break;
 	}
 
