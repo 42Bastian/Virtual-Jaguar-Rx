@@ -22,12 +22,12 @@
 
 #include "debugger/callstackbrowser.h"
 #include "memory.h"
-\anager.h"
+//\anager.h"
 #include "m68000/m68kinterface.h"
 #include "settings.h"
 
 
-// 
+//
 CallStackBrowserWindow::CallStackBrowserWindow(QWidget * parent/*= 0*/) : QWidget(parent, Qt::Dialog),
 #ifdef CS_LAYOUTTEXTS
 text(new QTextBrowser),
@@ -41,7 +41,7 @@ layout(new QVBoxLayout)
 	setWindowTitle(tr("Call Stack"));
 
 	// Set the font
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 
 #ifdef CS_LAYOUTTEXTS
@@ -72,13 +72,13 @@ layout(new QVBoxLayout)
 }
 
 
-// 
+//
 CallStackBrowserWindow::~CallStackBrowserWindow(void)
 {
 }
 
 
-// 
+//
 void CallStackBrowserWindow::RefreshContents(void)
 {
 	char msg[1024];
@@ -192,7 +192,7 @@ void CallStackBrowserWindow::RefreshContents(void)
 }
 
 
-// 
+//
 void CallStackBrowserWindow::keyPressEvent(QKeyEvent * e)
 {
 	if (e->key() == Qt::Key_Escape)
@@ -200,5 +200,3 @@ void CallStackBrowserWindow::keyPressEvent(QKeyEvent * e)
 		hide();
 	}
 }
-
-

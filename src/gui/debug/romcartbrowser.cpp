@@ -13,7 +13,7 @@
 
 #include "romcartbrowser.h"
 #include "memory.h"
-
+#include "settings.h"
 
 ROMCartBrowserWindow::ROMCartBrowserWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt::Dialog),
 //	layout(new QVBoxLayout), text(new QTextBrowser),
@@ -48,7 +48,7 @@ ROMCartBrowserWindow::ROMCartBrowserWindow(QWidget * parent/*= 0*/): QWidget(par
 	hbox1->addWidget(go);
 	// Need to set the size as well...
 //	resize(560, 480);
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 //	QFont fixedFont("", 8, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 	text->setFont(fixedFont);
@@ -101,7 +101,7 @@ void ROMCartBrowserWindow::ResetAddress(void)
 }
 
 
-// Display a window of 480 bytes 
+// Display a window of 480 bytes
 void ROMCartBrowserWindow::RefreshContents(void)
 {
 	char string[1024], buf[64];
@@ -132,7 +132,7 @@ void ROMCartBrowserWindow::RefreshContents(void)
 			{
 				// get the char and check alphanumeric vs 'special' character
 				uint8_t c = jaguarMainROM[(memBase - 0x800000) + i + j];
-				
+
 				if (c == 0x20)
 				{
 					sprintf(buf, "&nbsp;");
@@ -267,14 +267,14 @@ void ROMCartBrowserWindow::CheckMaxRomCartSize(void)
 }
 
 
-// 
+//
 void ROMCartBrowserWindow::GoToAddress(void)
 {
 	bool ok;
 
 	// get the new address
 	uint32_t newmemBase = address->text().toUInt(&ok, 16);
-	
+
 	// check address validity
 	if (ok && (newmemBase >= 0x800000))
 	{

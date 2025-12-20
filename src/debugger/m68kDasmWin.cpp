@@ -37,7 +37,7 @@ m68KDasmWindow::m68KDasmWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt::Dia
                                                          memBase(0)
 {
   // Set font
-  QFont fixedFont("Monaco", 14, QFont::Normal);
+  QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
   fixedFont.setStyleHint(QFont::Monospace);   //TypeWriter
   fixedFont.setLetterSpacing(QFont::PercentageSpacing, 100);
 

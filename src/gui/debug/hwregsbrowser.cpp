@@ -14,9 +14,9 @@
 //
 
 #include "hwregsbrowser.h"
+#include "settings.h"
 
-
-// 
+//
 HWRegsBrowserWindow::HWRegsBrowserWindow(QWidget * parent/*= 0*/) : QWidget(parent, Qt::Dialog),
 layout(new QVBoxLayout),
 //statusbar(new QStatusBar),
@@ -26,7 +26,7 @@ hwregsblitterWin(new HWRegsBlitterBrowserWindow)
 	setWindowTitle(tr("Hardware Registers Browser"));
 
 	// Set the font
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 
 	//
@@ -60,7 +60,7 @@ void HWRegsBrowserWindow::RefreshContents(void)
 }
 
 
-// 
+//
 void HWRegsBrowserWindow::keyPressEvent(QKeyEvent * e)
 {
 	if (e->key() == Qt::Key_Escape)

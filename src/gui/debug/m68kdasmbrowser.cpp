@@ -19,7 +19,7 @@
 #include "m68000/m68kinterface.h"
 #include "dsp.h"
 #include "gpu.h"
-
+#include "settings.h"
 
 M68KDasmBrowserWindow::M68KDasmBrowserWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt::Dialog),
 //	layout(new QVBoxLayout), text(new QTextBrowser),
@@ -40,7 +40,7 @@ M68KDasmBrowserWindow::M68KDasmBrowserWindow(QWidget * parent/*= 0*/): QWidget(p
 	// Need to set the size as well...
 //	resize(560, 480);
 
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 //	QFont fixedFont("", 8, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 	text->setFont(fixedFont);
@@ -149,4 +149,3 @@ void M68KDasmBrowserWindow::GoToAddress(void)
 	memBase = newAddress.toUInt(&ok, 16);
 	RefreshContents();
 }
-

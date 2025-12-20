@@ -17,7 +17,7 @@
 #include "debugger/BreakpointsWin.h"
 #include "jaguar.h"
 //->\anager.h"
-
+#include "settings.h"
 
 //
 BreakpointsWindow::BreakpointsWindow(QWidget * parent/*= 0*/) : QWidget(parent, Qt::Dialog),
@@ -40,7 +40,7 @@ layout(new QVBoxLayout)
 #endif
 
 	// Set the font
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 
 	// Set the new layout with proper identation and readibility

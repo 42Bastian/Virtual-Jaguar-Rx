@@ -21,7 +21,7 @@
 #include "dsp.h"
 #include "gpu.h"
 #include "jagdasm.h"
-
+#include "settings.h"
 
 RISCDasmBrowserWindow::RISCDasmBrowserWindow(QWidget * parent/*= 0*/):
   QWidget(parent, Qt::Dialog),
@@ -45,7 +45,7 @@ RISCDasmBrowserWindow::RISCDasmBrowserWindow(QWidget * parent/*= 0*/):
   // Need to set the size as well...
   //	resize(560, 480);
 
-  QFont fixedFont("Monaco", 14, QFont::Normal);
+  QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 
   fixedFont.setStyleHint(QFont::TypeWriter);
   text->setFont(fixedFont);

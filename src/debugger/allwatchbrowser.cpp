@@ -32,10 +32,10 @@
 
 #include "debugger/allwatchbrowser.h"
 #include "memory.h"
-\anager.h"
+//\anager.h"
+#include "settings.h"
 
-
-// 
+//
 AllWatchBrowserWindow::AllWatchBrowserWindow(QWidget * parent/*= 0*/) : QWidget(parent, Qt::Dialog),
 layout(new QVBoxLayout),
 symbol(new QLineEdit),
@@ -54,7 +54,7 @@ PtrWatchInfo(NULL)
 	setWindowTitle(tr("All Watch"));
 
 	// set the font
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 
 #ifdef AW_LAYOUTTEXTS
@@ -130,7 +130,7 @@ void AllWatchBrowserWindow::SearchSymbol(void)
 			model->item((int)(CurrentWatch - 1), 2)->setBackground(QColor(255, 255, 255));
 		}
 		// Get the slider maximum position
-		int MaxSlider = TableView->verticalScrollBar()->maximum();		
+		int MaxSlider = TableView->verticalScrollBar()->maximum();
 		// Number of items displayed in the scroll bar slider
 		int DeltaSlider = (int)NbWatch - MaxSlider;
 		// set the scroll bar
@@ -299,4 +299,3 @@ void AllWatchBrowserWindow::keyPressEvent(QKeyEvent * e)
 		}
 	}
 }
-

@@ -23,6 +23,7 @@ class GeneralTab: public QWidget
 		QLineEdit *edit4;
 		QLineEdit *edit5;
 		QLineEdit *edit6;
+  QLineEdit *edit7;
 #ifndef NEWMODELSBIOSHANDLER
 		QCheckBox *useBIOS;
 #endif

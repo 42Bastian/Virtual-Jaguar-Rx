@@ -21,38 +21,37 @@
 
 VJSettings vjs;
 
-
 const char *ES[] = {	"", "all", "ui", "alpine", "debugger"	};
 
+int globalFontSize = 12;
 
 // Erase the settings by name
 bool EraseSettings(char *Setting)
 {
-	size_t i;
+  size_t i;
 
-	// Point on the emulator settings
-	QSettings settings("Underground Software", "Virtual Jaguar");
+  // Point on the emulator settings
+  QSettings settings("Underground Software", "Virtual Jaguar");
 
-	// Settings detection
-	if (strcmp(Setting, "all") == 0)
-	{
-		settings.remove("");
-		return true;
-	}
-	else
-	{
-		for (i = 2; i < SETTINGS_END; i++)
-		{
-			if (strcmp(ES[i], Setting) == 0)
-			{
-				settings.beginGroup(Setting);
-				settings.remove("");
-				settings.endGroup();
-				return true;
-			}
-		}
-	}
+  // Settings detection
+  if (strcmp(Setting, "all") == 0)
+    {
+      settings.remove("");
+      return true;
+    }
+  else
+    {
+      for (i = 2; i < SETTINGS_END; i++)
+        {
+          if (strcmp(ES[i], Setting) == 0)
+            {
+              settings.beginGroup(Setting);
+              settings.remove("");
+              settings.endGroup();
+              return true;
+            }
+        }
+    }
 
-	return false;
+  return false;
 }
-

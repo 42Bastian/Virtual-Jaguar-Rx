@@ -28,12 +28,12 @@
 
 #include "debugger/localbrowser.h"
 #include "memory.h"
-\anager.h"
+//anager.h"
 #include "settings.h"
 #include "m68000/m68kinterface.h"
 
-
-// 
+extern int globalFontSize;
+//
 LocalBrowserWindow::LocalBrowserWindow(QWidget * parent/*= 0*/) : QWidget(parent, Qt::Dialog),
 layout(new QVBoxLayout),
 TableView(new QTreeView),
@@ -47,7 +47,7 @@ ExRegA6(-1)
 	setWindowTitle(tr("Locals"));
 #ifdef LOCAL_FONTS
 	// Set the font
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 #endif
 	// Set the new layout with proper identation and readibility

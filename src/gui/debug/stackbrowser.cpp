@@ -18,7 +18,7 @@
 #include "memory.h"
 #include "m68000/m68kinterface.h"
 #include "settings.h"
-
+#include "settings.h"
 
 //#define DEBUG_SPDISPLAY 1000		// To fill up to 256 bytes with values from 0 to $FF below the SP pointer any above are random values
 
@@ -44,7 +44,7 @@ StackBrowserWindow::StackBrowserWindow(QWidget * parent/*= 0*/): QWidget(parent,
 	// Need to set the size as well...
 //	resize(560, 480);
 
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 //	QFont fixedFont("", 8, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 	text->setFont(fixedFont);
@@ -64,7 +64,7 @@ StackBrowserWindow::StackBrowserWindow(QWidget * parent/*= 0*/): QWidget(parent,
 }
 
 
-// 
+//
 void StackBrowserWindow::RefreshContents(void)
 {
 	char string[1024];
@@ -190,7 +190,7 @@ void StackBrowserWindow::RefreshContentsWindow(void)
 }
 
 
-// 
+//
 void StackBrowserWindow::keyPressEvent(QKeyEvent * e)
 {
 	size_t offset;

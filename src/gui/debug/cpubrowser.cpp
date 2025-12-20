@@ -23,7 +23,7 @@
 #include "dsp.h"
 #include "gpu.h"
 #include "jaguar.h"
-
+#include "settings.h"
 
 CPUBrowserWindow::CPUBrowserWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt::Dialog),
 	layout(new QVBoxLayout), text(new QLabel),

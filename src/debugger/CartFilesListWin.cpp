@@ -21,8 +21,6 @@
 #include "memory.h"
 #include "settings.h"
 //DBGManager.h
-
-
 //
 CartFilesListWindow::CartFilesListWindow(QWidget * parent/*= 0*/) : QWidget(parent, Qt::Dialog),
 TableView(new QTableView),
@@ -43,7 +41,7 @@ CartDirType(CFL_NOTYPE)
 	setWindowTitle(tr("cartridge directory & files"));
 
 	// Set the font
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 
 	// Set the new layout with proper identation and readibility

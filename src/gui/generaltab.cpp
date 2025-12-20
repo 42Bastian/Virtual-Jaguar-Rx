@@ -21,7 +21,7 @@
 
 // STILL TO DO:
 // To scan the bios folder for the 5 known BIOSes, and just present a radio button to choose between them...
-// 
+//
 
 
 #include "configdialog.h"
@@ -29,7 +29,7 @@
 #include "settings.h"
 
 
-// 
+//
 GeneralTab::GeneralTab(QWidget * parent/*= 0*/): QWidget(parent)
 {
 //	QLabel * label1 = new QLabel("Boot ROM:");
@@ -38,6 +38,7 @@ GeneralTab::GeneralTab(QWidget * parent/*= 0*/): QWidget(parent)
 	QLabel * label4 = new QLabel("Software:");
 	QLabel * label5 = new QLabel("Screenshots:");
 	QLabel * label6 = new QLabel("Save States:");
+	QLabel * label7 = new QLabel("Font size:");
 
 //	edit1 = new QLineEdit("");
 //	edit2 = new QLineEdit("");
@@ -45,12 +46,15 @@ GeneralTab::GeneralTab(QWidget * parent/*= 0*/): QWidget(parent)
 	edit4 = new QLineEdit("");
 	edit5 = new QLineEdit("");
 	edit6 = new QLineEdit("");
+        edit7 = new QLineEdit("");
+        edit7->setInputMask("99");
 //	edit1->setPlaceholderText("Boot ROM location");
 //	edit2->setPlaceholderText("CD Boot ROM location");
 	edit3->setPlaceholderText("EEPROM path");
 	edit4->setPlaceholderText("Software path");
 	edit5->setPlaceholderText("Screenshot path");
 	edit6->setPlaceholderText("Save State path");
+        edit7->setPlaceholderText("12");
 
 	QVBoxLayout * layout1 = new QVBoxLayout;
 //	layout1->addWidget(label1);
@@ -59,6 +63,7 @@ GeneralTab::GeneralTab(QWidget * parent/*= 0*/): QWidget(parent)
 	layout1->addWidget(label4);
 	layout1->addWidget(label5);
 	layout1->addWidget(label6);
+        layout1->addWidget(label7);
 
 	QVBoxLayout * layout2 = new QVBoxLayout;
 //	layout2->addWidget(edit1);
@@ -67,6 +72,7 @@ GeneralTab::GeneralTab(QWidget * parent/*= 0*/): QWidget(parent)
 	layout2->addWidget(edit4);
 	layout2->addWidget(edit5);
 	layout2->addWidget(edit6);
+        layout2->addWidget(edit7);
 
 	QHBoxLayout * layout3 = new QHBoxLayout;
 	layout3->addLayout(layout1);
@@ -100,7 +106,7 @@ GeneralTab::GeneralTab(QWidget * parent/*= 0*/): QWidget(parent)
 }
 
 
-// 
+//
 GeneralTab::~GeneralTab()
 {
 }
@@ -115,6 +121,7 @@ void GeneralTab::GetSettings(void)
 	edit4->setText(vjs.ROMPath);
 	edit5->setText(vjs.screenshotPath);
 	edit6->setText(vjs.SaveStatePath);
+        edit7->setText(vjs.fontSize);
 #ifndef NEWMODELSBIOSHANDLER
 	useBIOS->setChecked(vjs.useJaguarBIOS);
 #endif
@@ -135,7 +142,14 @@ void GeneralTab::SetSettings(void)
 	strcpy(vjs.ROMPath, CheckForTrailingSlash(edit4->text()).toUtf8().data());
 	strcpy(vjs.screenshotPath, CheckForTrailingSlash(edit5->text()).toUtf8().data());
 	strcpy(vjs.SaveStatePath, CheckForTrailingSlash(edit6->text()).toUtf8().data());
-
+        strcpy(vjs.fontSize, edit7->text().toUtf8().data());
+        int fs = atoi(vjs.fontSize);
+        if  (fs < 2 || fs > 30 ){
+          fs = 12;
+          strcpy(vjs.fontSize,"12");
+          edit7->setText(vjs.fontSize);
+        }
+        globalFontSize = fs;
 #ifndef NEWMODELSBIOSHANDLER
 	vjs.useJaguarBIOS = useBIOS->isChecked();
 #endif

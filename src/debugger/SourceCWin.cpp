@@ -17,7 +17,7 @@
 #include "debugger/SourceCWin.h"
 #include "debugger/SourcesWin.h"
 //#include "m68000/m68kinterface.h"
-
+#include "settings.h"
 
 //
 SourceCWindow::SourceCWindow(QWidget * parent/*= 0*/) : QWidget(parent, Qt::Dialog),
@@ -32,7 +32,7 @@ model(new QStandardItemModel)
 #endif
 {
 	// Set font
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 	fixedFont.setStyleHint(QFont::Monospace);   //TypeWriter
 	fixedFont.setLetterSpacing(QFont::PercentageSpacing, 100);
 

@@ -24,7 +24,7 @@ DSPDasmWindow::DSPDasmWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt::Dialo
 	layout(new QVBoxLayout), text(new QLabel),
 	memBase(DSPReadLong(0xF1A110, DEBUG))
 {
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 	text->setFont(fixedFont);
 	setLayout(layout);

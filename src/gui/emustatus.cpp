@@ -33,7 +33,7 @@ GPURunning(GPUIsRunning())
 {
 	setWindowTitle(tr("Emulator status"));
 
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 	text->setFont(fixedFont);
 	setLayout(layout);

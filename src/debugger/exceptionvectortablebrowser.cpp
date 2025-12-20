@@ -19,6 +19,7 @@
 
 #include "debugger/exceptionvectortablebrowser.h"
 #include "memory.h"
+#include "settings.h"
 //anager.h"
 
 
@@ -134,7 +135,7 @@ refresh(new QPushButton(tr("Refresh")))
 	hbox1->addWidget(refresh);
 
 	// Setup font
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 
 #ifdef EV_LAYOUTTEXTS

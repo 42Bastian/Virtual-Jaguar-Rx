@@ -19,7 +19,7 @@
 #include "m68000/m68kinterface.h"
 #include "dsp.h"
 #include "gpu.h"
-
+#include "settings.h"
 
 //DasmWindow::DasmWindow(QMdiArea * parent/*= 0*/) : QMdiSubWindow(parent, Qt::Dialog),
 DasmWindow::DasmWindow(QWidget * parent /*= 0*/): QWidget(parent, Qt::Dialog),
@@ -54,7 +54,7 @@ DasmWindow::DasmWindow(QWidget * parent /*= 0*/): QWidget(parent, Qt::Dialog),
 	// Need to set the size as well...
 //	resize(560, 480);
 
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 //	QFont fixedFont("", 8, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 	text->setFont(fixedFont);
@@ -161,4 +161,3 @@ void DasmWindow::GoToAddress(void)
 	memBase = newAddress.toUInt(&ok, 16);
 	RefreshContents();
 }
-

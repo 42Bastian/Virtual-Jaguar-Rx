@@ -39,22 +39,22 @@
 
 // List the erase settings possibilities
 enum
-{
-	SETTINGS_NONE = 0,
-	SETTINGS_ALL,
-	SETTINGS_UI,
-	SETTINGS_ALPINE,
-	SETTINGS_DEBUGGER,
-	SETTINGS_END
-};
+  {
+    SETTINGS_NONE = 0,
+    SETTINGS_ALL,
+    SETTINGS_UI,
+    SETTINGS_ALPINE,
+    SETTINGS_DEBUGGER,
+    SETTINGS_END
+  };
 
 
 // Key bindings settings structure
 struct KBSettings
 {
-	//char KBSettingName[100];
-	char KBSettingValue[100];
-	//char KBSettingDefaultValue[100];
+  //char KBSettingName[100];
+  char KBSettingValue[100];
+  //char KBSettingDefaultValue[100];
 };
 
 
@@ -65,58 +65,59 @@ extern bool EraseSettings(char *Setting);
 // Settings struct
 struct VJSettings
 {
-	bool useJoystick;											// Joystick usage
-	int32_t joyport;											// Joystick port
-	bool hardwareTypeNTSC;										// Set to false for PAL, otherwise it is NTSC
-	bool useJaguarBIOS;											// Use of any Jaguar BIOS
-	bool useRetailBIOS;											// Use of Retail BIOS
-	bool useDevBIOS;											// Use of Development BIOS
-	bool GPUEnabled;											// Use of GPU
-	bool DSPEnabled;											// Use of DSP
-	bool usePipelinedDSP;
-	bool fullscreen;											// Emulator in full screen mode so video output display only
-	bool useOpenGL;												// OpenGL support (always 'true')
-	uint32_t glFilter;
-	bool hardwareTypeAlpine;									// Alpine mode
-	bool softTypeDebugger;										// Soft type debugger mode
-	bool audioEnabled;
-	uint32_t frameSkip;
-	uint32_t renderType;
-	uint32_t refresh;
-	bool allowM68KExceptionCatch;								// Allow M68K exception catch
-	bool allowWritesToROM;										// Allow writes to ROM cartdridge
-	bool allowWritesToUnknownLocation;							// Allow writes to unknown memory location
-	uint32_t biosType;											// Bios type used
-	uint32_t jaguarModel;										// Jaguar model
-	size_t nbrdisasmlines;										// Number of lines to show in the M68K tracing window
-	bool disasmopcodes;
-	bool displayHWlabels;
-	bool useFastBlitter;
-	bool compressSaveStates;
-	bool displayFullSourceFilename;
-	bool ELFSectionsCheck;
-	bool cygdriveDirRemoval;
-	size_t nbrmemory1browserwindow;								// Number of memory browser windows
-	size_t DRAM_size;											// DRAM size
+  bool useJoystick;											// Joystick usage
+  int32_t joyport;											// Joystick port
+  bool hardwareTypeNTSC;										// Set to false for PAL, otherwise it is NTSC
+  bool useJaguarBIOS;											// Use of any Jaguar BIOS
+  bool useRetailBIOS;											// Use of Retail BIOS
+  bool useDevBIOS;											// Use of Development BIOS
+  bool GPUEnabled;											// Use of GPU
+  bool DSPEnabled;											// Use of DSP
+  bool usePipelinedDSP;
+  bool fullscreen;											// Emulator in full screen mode so video output display only
+  bool useOpenGL;												// OpenGL support (always 'true')
+  uint32_t glFilter;
+  bool hardwareTypeAlpine;									// Alpine mode
+  bool softTypeDebugger;										// Soft type debugger mode
+  bool audioEnabled;
+  uint32_t frameSkip;
+  uint32_t renderType;
+  uint32_t refresh;
+  bool allowM68KExceptionCatch;								// Allow M68K exception catch
+  bool allowWritesToROM;										// Allow writes to ROM cartdridge
+  bool allowWritesToUnknownLocation;							// Allow writes to unknown memory location
+  uint32_t biosType;											// Bios type used
+  uint32_t jaguarModel;										// Jaguar model
+  size_t nbrdisasmlines;										// Number of lines to show in the M68K tracing window
+  bool disasmopcodes;
+  bool displayHWlabels;
+  bool useFastBlitter;
+  bool compressSaveStates;
+  bool displayFullSourceFilename;
+  bool ELFSectionsCheck;
+  bool cygdriveDirRemoval;
+  size_t nbrmemory1browserwindow;								// Number of memory browser windows
+  size_t DRAM_size;											// DRAM size
 
-	// Keybindings in order of U, D, L, R, C, B, A, Op, Pa, 0-9, #, *
-	uint32_t p1KeyBindings[21];
-	uint32_t p2KeyBindings[21];
+  // Keybindings in order of U, D, L, R, C, B, A, Op, Pa, 0-9, #, *
+  uint32_t p1KeyBindings[21];
+  uint32_t p2KeyBindings[21];
 
-	// Keybindings
-	KBSettings KBContent[100];
+  // Keybindings
+  KBSettings KBContent[100];
 
-	// Paths
-	char ROMPath[MAX_PATH];
-	//char jagBootPath[MAX_PATH];
-	//char CDBootPath[MAX_PATH];
-	char EEPROMPath[MAX_PATH];
-	char alpineROMPath[MAX_PATH];
-	char debuggerROMPath[MAX_PATH];
-	char absROMPath[MAX_PATH];
-	char SaveStatePath[MAX_PATH];
-	char screenshotPath[MAX_PATH];
-	char sourcefilesearchPaths[4096];
+  // Paths
+  char ROMPath[MAX_PATH];
+  //char jagBootPath[MAX_PATH];
+  //char CDBootPath[MAX_PATH];
+  char EEPROMPath[MAX_PATH];
+  char alpineROMPath[MAX_PATH];
+  char debuggerROMPath[MAX_PATH];
+  char absROMPath[MAX_PATH];
+  char SaveStatePath[MAX_PATH];
+  char screenshotPath[MAX_PATH];
+  char sourcefilesearchPaths[4096];
+  char fontSize[10];
 };
 
 // Render types
@@ -130,5 +131,7 @@ enum { BT_NULL, BT_K_SERIES, BT_M_SERIES, BT_STUBULATOR_1, BT_STUBULATOR_2 };
 
 // Exported variables
 extern VJSettings vjs;
+
+extern int globalFontSize;
 
 #endif	// __SETTINGS_H__

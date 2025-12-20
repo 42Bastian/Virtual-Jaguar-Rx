@@ -20,7 +20,7 @@
 #include "jaguar.h"
 #include "memory.h"
 #include "op.h"
-
+#include "settings.h"
 
 OPBrowserWindow::OPBrowserWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt::Dialog),
 	layout(new QVBoxLayout), text(new QLabel),
@@ -31,7 +31,7 @@ OPBrowserWindow::OPBrowserWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt::D
 	// Need to set the size as well...
 //	resize(560, 480);
 
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 //	QFont fixedFont("", 8, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 	text->setFont(fixedFont);
@@ -247,4 +247,3 @@ void OPBrowserWindow::DumpBitmapCore(QString & list, uint64_t p0, uint64_t p1)
 		(flags & OPFLAG_RELEASE ? "RELEASE" : ""), idx, pitch);
 	list += QString(buf);
 }
-

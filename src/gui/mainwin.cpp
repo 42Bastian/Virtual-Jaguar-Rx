@@ -2320,7 +2320,14 @@ void MainWin::ReadSettings(void)
   vjs.GPUEnabled = settings.value("GPUEnabled", true).toBool();
   vjs.DSPEnabled = settings.value("DSPEnabled", true).toBool();
   allowUnknownSoftware = settings.value("showUnknownSoftware", false).toBool();
-
+  strcpy(vjs.fontSize,settings.value("fontSize","").toString().toUtf8().data());
+  int fs = atoi(vjs.fontSize);
+  if  (fs < 2 || fs > 30 ){
+    fs = 12;
+    strcpy(vjs.fontSize,"12");
+  }
+  globalFontSize = fs;
+#
   // read the exceptions settings
   vjs.allowWritesToROM = settings.value("writeROM", true).toBool();
   vjs.allowM68KExceptionCatch = settings.value("M68KExceptionCatch", false).toBool();
@@ -2664,6 +2671,7 @@ void MainWin::WriteSettings(void)
   settings.setValue("fullscreen", vjs.fullscreen);
   settings.setValue("showUnknownSoftware", allowUnknownSoftware);
   settings.setValue("useFastBlitter", vjs.useFastBlitter);
+  settings.setValue("fontSize",vjs.fontSize);
 
   // write the exceptions settings
   settings.setValue("writeROM", vjs.allowWritesToROM);
