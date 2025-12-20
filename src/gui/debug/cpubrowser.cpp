@@ -43,8 +43,7 @@ CPUBrowserWindow::CPUBrowserWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt:
 	hbox1->addWidget(bpmAddress);
 	hbox1->addWidget(bpmContinue);
 
-	QFont fixedFont("Monaco", 12, QFont::Normal);
-//	QFont fixedFont("", 8, QFont::Normal);
+	QFont fixedFont("Monaco", globalFontSize, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 	text->setFont(fixedFont);
 ////	layout->setSizeConstraint(QLayout::SetFixedSize);

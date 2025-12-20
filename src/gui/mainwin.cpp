@@ -2327,7 +2327,7 @@ void MainWin::ReadSettings(void)
     strcpy(vjs.fontSize,"12");
   }
   globalFontSize = fs;
-#
+
   // read the exceptions settings
   vjs.allowWritesToROM = settings.value("writeROM", true).toBool();
   vjs.allowM68KExceptionCatch = settings.value("M68KExceptionCatch", false).toBool();
