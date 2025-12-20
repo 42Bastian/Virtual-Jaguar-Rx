@@ -67,7 +67,7 @@ obj:
 
 prepare: obj
 	@printf "\033[01;33m***\033[00;32m Preparing to compile Virtual Jaguar Rx...\033[00m\n"
-	@echo "#define VJ_RELEASE_VERSION \"v2.1.3\"" > src/version.h
+	@echo "#define VJ_RELEASE_VERSION \"v2.1.4\"" > src/version.h
 	@echo "#define VJ_RELEASE_SUBVERSION \"Final\"" >> src/version.h
 	@echo "#define VJ_REMOVE_DEV_CODE" >> src/version.h
 #	@echo "#define VJ_RELEASE_VERSION \"GIT `git log -1 --pretty=format:%ci | cut -d ' ' -f 1 | tr -d -`\"" > src/version.h
@@ -76,6 +76,8 @@ prepare: obj
 virtualjaguar: sources libs makefile-qt
 	@printf "\033[01;33m***\033[00;32m Making Virtual Jaguar Rx GUI...\033[00m\n"
 	$(Q)$(MAKE) -f makefile-qt CROSS=$(CROSS) V="$(V)"
+	cp Info.plist $@.app/Contents/
+	codesign --force --deep --sign - $@.app
 
 makefile-qt: virtualjaguar.pro
 	@printf "\033[01;33m***\033[00;32m Creating Qt makefile...\033[00m\n"

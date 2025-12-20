@@ -23,132 +23,133 @@
 #include "jagdasm.h"
 
 
-RISCDasmBrowserWindow::RISCDasmBrowserWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt::Dialog),
-//	layout(new QVBoxLayout), text(new QTextBrowser),
-	layout(new QVBoxLayout), text(new QLabel),
-	refresh(new QPushButton(tr("Refresh"))),
-	go(new QPushButton(tr("Go"))),
-	address(new QLineEdit),
-	gpu(new QRadioButton(tr("GPU"))),
-	dsp(new QRadioButton(tr("DSP"))),
-	memBase(0xf03000)
+RISCDasmBrowserWindow::RISCDasmBrowserWindow(QWidget * parent/*= 0*/):
+  QWidget(parent, Qt::Dialog),
+  //	layout(new QVBoxLayout), text(new QTextBrowser),
+  layout(new QVBoxLayout), text(new QLabel),
+  refresh(new QPushButton(tr("Refresh"))),
+  go(new QPushButton(tr("Go"))),
+  address(new QLineEdit),
+  gpu(new QRadioButton(tr("GPU"))),
+  dsp(new QRadioButton(tr("DSP"))),
+  memBase(0xf03000)
 {
-	setWindowTitle(tr("RISC Disassembly Browser"));
+  setWindowTitle(tr("RISC Disassembly Browser"));
 
-	address->setInputMask("hhhhhh");
-	QHBoxLayout * hbox1 = new QHBoxLayout;
-	hbox1->addWidget(refresh);
-	hbox1->addWidget(address);
-	hbox1->addWidget(go);
+  address->setInputMask("hhhhhh");
+  QHBoxLayout * hbox1 = new QHBoxLayout;
+  hbox1->addWidget(refresh);
+  hbox1->addWidget(address);
+  hbox1->addWidget(go);
 
-	// Need to set the size as well...
-//	resize(560, 480);
+  // Need to set the size as well...
+  //	resize(560, 480);
 
-	QFont fixedFont("Monaco", 14, QFont::Normal);
-//	QFont fixedFont("", 8, QFont::Normal);
-	fixedFont.setStyleHint(QFont::TypeWriter);
-	text->setFont(fixedFont);
-////	layout->setSizeConstraint(QLayout::SetFixedSize);
-	setLayout(layout);
+  QFont fixedFont("Monaco", 14, QFont::Normal);
 
-	layout->addWidget(text);
-//	layout->addWidget(refresh);
-	layout->addLayout(hbox1);
+  fixedFont.setStyleHint(QFont::TypeWriter);
+  text->setFont(fixedFont);
+  ////	layout->setSizeConstraint(QLayout::SetFixedSize);
+  setLayout(layout);
 
-	connect(refresh, SIGNAL(clicked()), this, SLOT(RefreshContents()));
-	connect(go, SIGNAL(clicked()), this, SLOT(GoToAddress()));
+  layout->addWidget(text);
+  //	layout->addWidget(refresh);
+  layout->addLayout(hbox1);
+
+  connect(refresh, SIGNAL(clicked()), this, SLOT(RefreshContents()));
+  connect(go, SIGNAL(clicked()), this, SLOT(GoToAddress()));
 }
-
 
 void RISCDasmBrowserWindow::RefreshContents(void)
 {
-	char string[1024];//, buf[64];
-	QString s;
+  char string[1024];//, buf[64];
+  QString s;
 
-	char buffer[2048];
-	int pc = memBase, oldpc;
+  char buffer[2048];
+  int pc = memBase, oldpc;
 
-	if (isVisible())
-	{
-		for (uint32_t i = 0; i < 32; i++)
-		{
-			oldpc = pc;
-			pc += dasmjag(JAGUAR_GPU, buffer, pc);
-			sprintf(string, "%06X: %s<br>", oldpc, buffer);
+  if (isVisible())
+    {
+      for (uint32_t i = 0; i < 32; i++)
+        {
+          oldpc = pc;
+          pc += dasmjag(JAGUAR_GPU, buffer, pc);
+          sprintf(string, "%06X: %s<br>", oldpc, buffer);
 
-			buffer[0] = 0;	// Clear string
-			char singleCharString[2] = { 0, 0 };
+          buffer[0] = 0;	// Clear string
+          char singleCharString[2] = { 0, 0 };
 
-			for (uint j = 0; j < strlen(string); j++)
-			{
-				if (string[j] == 32)
-					strcat(buffer, "&nbsp;");
-				else
-				{
-					singleCharString[0] = string[j];
-					strcat(buffer, singleCharString);
-				}
-			}
+          for (uint j = 0; j < strlen(string); j++)
+            {
+              if (string[j] == 32)
+                strcat(buffer, "&nbsp;");
+              else
+                {
+                  singleCharString[0] = string[j];
+                  strcat(buffer, singleCharString);
+                }
+            }
 
-			s += QString(buffer);
-		}
+          s += QString(buffer);
+        }
 
-		text->clear();
-		text->setText(s);
-	}
+      text->clear();
+      text->setText(s);
+    }
 }
 
 
 void RISCDasmBrowserWindow::keyPressEvent(QKeyEvent * e)
 {
-	if (e->key() == Qt::Key_Escape || e->key() == Qt::Key_Return)
-		hide();
-#if 1
-	else if (e->key() == Qt::Key_PageUp)
-	{
-		memBase -= 64;
+  if (e->key() == Qt::Key_Escape )
+    hide();
+  else if (e->key() == Qt::Key_PageUp)
+    {
+      memBase -= 64;
 
-		if (memBase < 0)
-			memBase = 0;
+      if (memBase < 0)
+        memBase = 0;
 
-		RefreshContents();
-	}
-	else if (e->key() == Qt::Key_PageDown)
-	{
-		memBase += 64;
+      RefreshContents();
+    }
+  else if (e->key() == Qt::Key_PageDown)
+    {
+      memBase += 64;
 
-		if (memBase > (0x1000000 - 480))
-			memBase = 0x1000000 - 480;
+      if (memBase > (0x1000000 - 480))
+        memBase = 0x1000000 - 480;
 
-		RefreshContents();
-	}
-	else if (e->key() == Qt::Key_Up || e->key() == Qt::Key_Minus)
-	{
-		memBase -= 2;
+      RefreshContents();
+    }
+  else if (e->key() == Qt::Key_Up || e->key() == Qt::Key_Minus)
+    {
+      memBase -= 2;
 
-		if (memBase < 0)
-			memBase = 0;
+      if (memBase < 0)
+        memBase = 0;
 
-		RefreshContents();
-	}
-	else if (e->key() == Qt::Key_Down || e->key() == Qt::Key_Equal)
-	{
-		memBase += 2;
+      RefreshContents();
+    }
+  else if (e->key() == Qt::Key_Down || e->key() == Qt::Key_Equal)
+    {
+      memBase += 2;
 
-		if (memBase > (0x1000000 - 480))
-			memBase = 0x1000000 - 480;
+      if (memBase > (0x1000000 - 480))
+        memBase = 0x1000000 - 480;
 
-		RefreshContents();
-	}
-#endif
+      RefreshContents();
+    }
+  else if (e->key() == Qt::Key_Return)
+    {
+      GoToAddress();
+    }
+
 }
-
 
 void RISCDasmBrowserWindow::GoToAddress(void)
 {
-	bool ok;
-	QString newAddress = address->text();
-	memBase = newAddress.toUInt(&ok, 16);
-	RefreshContents();
+  bool ok;
+  QString newAddress = address->text();
+  memBase = newAddress.toUInt(&ok, 16);
+  RefreshContents();
 }
-

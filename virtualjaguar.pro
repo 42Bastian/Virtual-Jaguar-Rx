@@ -58,6 +58,7 @@ QMAKE_CFLAGS += `$(CROSS)sdl-config --cflags`
 QMAKE_CXXFLAGS += `$(CROSS)sdl-config --cflags`
                 QMAKE_CFLAGS+= -I$(QTDIR)/include -I/opt/homebrew/include/libelf
 QMAKE_CXXFLAGS+= -I$(QTDIR)/include -I/opt/homebrew/include -Wno-deprecated-declarations -Wno-format
+QMAKE_INFO_PLIST = Info.plist
 
 # Need to add libcdio stuffola (checking/including)...
 

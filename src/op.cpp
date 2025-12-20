@@ -994,7 +994,7 @@ if (depth == 5)	// i.e., 24bpp mode...
 		: -((phraseWidthToPixels[depth] * iwidth) + 1));
 	uint32_t clippedWidth = 0, phraseClippedWidth = 0, dataClippedWidth = 0;//, phrasePixel = 0;
 	bool in24BPPMode = (((GET16(tomRam8, 0x0028) >> 1) & 0x03) == 1 ? true : false);	// VMODE
-	// This is correct, the OP line buffer is a constant size... 
+	// This is correct, the OP line buffer is a constant size...
 	int32_t limit = 720;
 	int32_t lbufWidth = 719;
 
@@ -1053,7 +1053,7 @@ if (depth == 5)	// i.e., 24bpp mode...
 //		rightMargin = lbufWidth;
 */
 if (depth > 5)
-	WriteLog("OP: We're about to encounter a divide by zero error!\n");
+//->	WriteLog("OP: We're about to encounter a divide by zero error!\n");
 	// NOTE: We're just using endPos to figure out how much, if any, to clip by.
 	// ALSO: There may be another case where we start out of bounds and end out
 	// of bounds...!

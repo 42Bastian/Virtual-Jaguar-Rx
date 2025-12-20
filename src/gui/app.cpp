@@ -59,86 +59,86 @@ QString filename;
 // Here's the main application loop--short and simple...
 int main(int argc, char * argv[])
 {
-	// Win32 console redirection, because MS and their band of super geniuses
-	// decided that nobody would ever launch an app from the command line. :-P
-	// [Unfortunately, this doesn't seem to work on Vista/7. :-(]
+  // Win32 console redirection, because MS and their band of super geniuses
+  // decided that nobody would ever launch an app from the command line. :-P
+  // [Unfortunately, this doesn't seem to work on Vista/7. :-(]
 #if defined (__GCCWIN32__) || defined (_MSC_VER)
-	BOOL(WINAPI * AttachConsole)(DWORD dwProcessId);
+  BOOL(WINAPI * AttachConsole)(DWORD dwProcessId);
 
-	AttachConsole = (BOOL (WINAPI *)(DWORD))GetProcAddress(LoadLibraryA("kernel32.dll"), "AttachConsole");
+  AttachConsole = (BOOL (WINAPI *)(DWORD))GetProcAddress(LoadLibraryA("kernel32.dll"), "AttachConsole");
 
-	if ((AttachConsole != NULL) && AttachConsole(((DWORD)-1)))
-	{
-		if (_fileno(stdout) == -1)
-			freopen("CONOUT$", "wb", stdout);
-		if (_fileno(stderr) == -1)
-			freopen("CONOUT$", "wb", stderr);
-		if (_fileno(stdin) == -1)
-			freopen("CONIN$", "rb", stdin);
+  if ((AttachConsole != NULL) && AttachConsole(((DWORD)-1)))
+    {
+      if (_fileno(stdout) == -1)
+        freopen("CONOUT$", "wb", stdout);
+      if (_fileno(stderr) == -1)
+        freopen("CONOUT$", "wb", stderr);
+      if (_fileno(stdin) == -1)
+        freopen("CONIN$", "rb", stdin);
 
-		// Fix C++
-		std::ios::sync_with_stdio();
-	}
+      // Fix C++
+      std::ios::sync_with_stdio();
+    }
 #endif
 
-	// Normally, this would be read in from the settings module... :-P
-	vjs.hardwareTypeAlpine = false;
-	vjs.softTypeDebugger = false;
-	vjs.DRAM_size = 0x200000;
-	// This is stuff we pass into the mainWindow...
-//	noUntunedTankPlease = false;
+  // Normally, this would be read in from the settings module... :-P
+  vjs.hardwareTypeAlpine = false;
+  vjs.softTypeDebugger = false;
+  vjs.DRAM_size = 0x200000;
+  // This is stuff we pass into the mainWindow...
+  //	noUntunedTankPlease = false;
 
-	// Check for options that must be in place be constructing the App object
-	if (!ParseCommandLine(argc, argv))
-	{
-		return 0;
-	}
+  // Check for options that must be in place be constructing the App object
+  if (!ParseCommandLine(argc, argv))
+    {
+      return 0;
+    }
 
-	Q_INIT_RESOURCE(virtualjaguar);	// This must the same name as the exe filename
-//or is it the .qrc filename???
-	// This is so we can pass this stuff using signal/slot mechanism...
-//this is left here to remind me not to try doing this again :-P
-//ick	int id = qRegisterMetaType<uint32>();
+  Q_INIT_RESOURCE(virtualjaguar);	// This must the same name as the exe filename
+  //or is it the .qrc filename???
+  // This is so we can pass this stuff using signal/slot mechanism...
+  //this is left here to remind me not to try doing this again :-P
+  //ick	int id = qRegisterMetaType<uint32>();
 
-	int retVal = -1;							// Default is failure
+  int retVal = -1;							// Default is failure
 
-	if (useLogfile)
-	{
-		bool success = (bool)LogInit("./virtualjaguar.log");	// Init logfile
+  if (useLogfile)
+    {
+      bool success = (bool)LogInit("./virtualjaguar.log");	// Init logfile
 
-		if (!success)
-			printf("Failed to open virtualjaguar.log for writing!\n");
-	}
+      if (!success)
+        printf("Failed to open virtualjaguar.log for writing!\n");
+    }
 
-	// Set up SDL library
-	if (SDL_Init(SDL_INIT_JOYSTICK | SDL_INIT_AUDIO | SDL_INIT_TIMER) < 0)
-	{
-		WriteLog("VJ: Could not initialize the SDL library: %s\n", SDL_GetError());
-	}
-	else
-	{
-		WriteLog("VJ: SDL (joystick, audio) successfully initialized.\n");
-//->		DBGManager_Init();
-		App app(argc, argv);					// Declare an instance of the application
-		Gamepad::AllocateJoysticks();
-		AutoConnectProfiles();
-		retVal = app.exec();					// And run it!
-//->		DBGManager_Close();
-		Gamepad::DeallocateJoysticks();
+  // Set up SDL library
+  if (SDL_Init(SDL_INIT_JOYSTICK | SDL_INIT_AUDIO | SDL_INIT_TIMER) < 0)
+    {
+      WriteLog("VJ: Could not initialize the SDL library: %s\n", SDL_GetError());
+    }
+  else
+    {
+      WriteLog("VJ: SDL (joystick, audio) successfully initialized.\n");
+      //->		DBGManager_Init();
+      App app(argc, argv);					// Declare an instance of the application
+      Gamepad::AllocateJoysticks();
+      AutoConnectProfiles();
+      retVal = app.exec();					// And run it!
+      //->		DBGManager_Close();
+      Gamepad::DeallocateJoysticks();
 
-		// Free SDL components last...!
-		SDL_QuitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_AUDIO);
-		SDL_Quit();
-	}
+      // Free SDL components last...!
+      SDL_QuitSubSystem(SDL_INIT_JOYSTICK | SDL_INIT_AUDIO);
+      SDL_Quit();
+    }
 
 #if defined (__GCCWIN32__) || defined (_MSC_VER)
 #if 0
-	fclose(ctt);
+  fclose(ctt);
 #endif
 #endif
-	// Close logfile
-	LogDone();
-	return retVal;
+  // Close logfile
+  LogDone();
+  return retVal;
 }
 
 
@@ -147,23 +147,31 @@ int main(int argc, char * argv[])
 //
 App::App(int & argc, char * argv[]): QApplication(argc, argv)
 {
-	bool loadAndGo = !filename.isEmpty();
+  bool loadAndGo = !filename.isEmpty();
 
-	mainWindow = new MainWin(loadAndGo);
-	mainWindow->plzDontKillMyComputer = noUntunedTankPlease;
-	// Override defaults with command line (if any)
-	ParseOptions(argc, argv);
-	mainWindow->SyncUI();
+    // Light Mode erzwingen
+  QApplication::setStyle("Fusion");
+  QPalette lightPalette;
+  // Setze hier Light-Mode-Farben
+  QApplication::setPalette(lightPalette);
 
-	if (loadAndGo)
-	{
-		mainWindow->LoadFile(filename);
+  qputenv("QT_MAC_WANTS_LAYER", "1");
 
-		if (!mainWindow->cartridgeLoaded)
-			printf("Could not load file \"%s\"!\n", filename.toUtf8().data());
-	}
+  mainWindow = new MainWin(loadAndGo);
+  mainWindow->plzDontKillMyComputer = noUntunedTankPlease;
+  // Override defaults with command line (if any)
+  ParseOptions(argc, argv);
+  mainWindow->SyncUI();
 
-	mainWindow->show();
+  if (loadAndGo)
+    {
+      mainWindow->LoadFile(filename);
+
+      if (!mainWindow->cartridgeLoaded)
+        printf("Could not load file \"%s\"!\n", filename.toUtf8().data());
+    }
+
+  mainWindow->show();
 }
 
 
@@ -173,138 +181,138 @@ App::App(int & argc, char * argv[]): QApplication(argc, argv)
 //
 bool ParseCommandLine(int argc, char * argv[])
 {
-	for(int i=1; i<argc; i++)
-	{
-		if ((strcmp(argv[i], "--help") == 0) || (strcmp(argv[i], "-h") == 0) || (strcmp(argv[i], "-?") == 0))
-		{
-			printf(
-				"Virtual Jaguar " VJ_RELEASE_VERSION " (" VJ_RELEASE_SUBVERSION ") Rx - " __DATE__ "\n"
-				"Based upon Virtual Jaguar core v1.0.0 by David Raingeard.\n"
-				"Based upon the work by James Hammons (Linux/WIN32), Niels Wagenaar (Linux/WIN32),\n"
-				"Carwin Jones (BeOS), and Adam Green (MacOS)\n"
-				"Contact: http://sdlemu.ngemu.com/ | sdlemu@ngemu.com\n"
-				"Contact: https://github.com/djipi/Virtual-Jaguar-Rx | djipi.mari@gmail.com\n"
-				"\n"
-				"Usage:\n"
-				"   virtualjaguar [<filename>] [switches]\n"
-				"\n"
-				"   Option            Description\n"
-				"   ----------------  -----------------------------------\n"
-				"   <filename>        Name of file to autoload\n"
-				"   --alpine      -a  Put Virtual Jaguar into Alpine mode\n"
-				"   --debugger    -D  Put Virtual Jaguar into Debugger mode\n"
-				"   --pal         -p  PAL mode\n"
-				"   --ntsc        -n  NTSC mode\n"
-				"   --dram-max        Set DRAM size to 8MB\n"
-				"   --bios        -b  Boot using Atari Jaguar BIOS\n"
-				"   --no-bios         Do not use Atari Jaguar BIOS\n"
-				"   --gpu         -g  Enable GPU\n"
-				"   --no-gpu          Disable GPU\n"
-				"   --dsp         -d  Enable DSP\n"
-				"   --no-dsp          Disable DSP\n"
-				"   --fullscreen  -f  Start in full screen mode\n"
-				"   --blur        -B  Enable GL bilinear filter\n"
-				"   --no-blur         Disable GL bilinear filtering\n"
-				"   --log         -l  Create and use log file\n"
-				"   --no-log          Do not use log file (default)\n"
-				"   --help        -h  Show this message\n"
-				"                 -?  Show this message\n"
-				"   --es-all          Erase all settings\n"
-				"   --es-ui           Erase UI settings only\n"
-				"   --es-alpine       Erase alpine mode settings only\n"
-				"   --es-debugger     Erase debugger mode settings only\n"
-				"   --please-dont-kill-my-computer\n"
-				"                 -z  Run Virtual Jaguar without \"snow\"\n"
-				"   --stdout      -u  Output UART to stdout\n"
-				"\n"
-				"Invoking Virtual Jaguar with no filename will cause it to boot up\n"
-				"with the VJ GUI. Using Alpine mode will enable log file.\n"
-				"\n");
-			return false;
-		}
-
-		// Easter egg
-		if (strcmp(argv[i], "--yarrr") == 0)
-		{
-			printf("\n");
-			printf("Shiver me timbers!\n");
-			printf("\n");
-			return false;
-		}
-
-		// Erase settings
-		if (strstr(argv[i], "--es-"))
-		{
-			printf("\n");
-			if (EraseSettings(&argv[i][5]))
-			{
-				printf("Settings have been erased");
-			}
-			else
-			{
-				printf("No requested settings have been found");
-			}
-			printf("\n\n");
-			return false;
-		}
-
-		// Alpine/Debug mode
-		if ((strcmp(argv[i], "--alpine") == 0) || (strcmp(argv[i], "-a") == 0))
-		{
-			printf("Alpine Mode enabled.\n");
-			vjs.hardwareTypeAlpine = true;
-			// We also enable logging as well :-)
-			useLogfile = true;
-		}
-
-		// Debugger mode
-		if ((strcmp(argv[i], "--debugger") == 0) || (strcmp(argv[i], "-D") == 0))
-		{
-			printf("Debugger mode enabled.\n");
-			vjs.softTypeDebugger = true;
-		}
-
-		// No snow display
-		if ((strcmp(argv[i], "--please-dont-kill-my-computer") == 0) || (strcmp(argv[i], "-z") == 0))
-		{
-			noUntunedTankPlease = true;
-		}
-
-		// Log file
-		if ((strcmp(argv[i], "--log") == 0) || (strcmp(argv[i], "-l") == 0))
-		{
-			printf("Log file enabled.\n");
-			useLogfile = true;
-		}
-
-		// No log file
-		if (strcmp(argv[i], "--no-log") == 0)
-		{
-			printf("Log file disabled.\n");
-			useLogfile = false;
-		}
-
-		// DRAM size max
-		if (strcmp(argv[i], "--dram-max") == 0)
-		{
-			printf("DRAM size set at 8 MBytes.\n");
-			vjs.DRAM_size = 0x800000;
-		}
-
-        if ((strcmp(argv[i], "--stdout") == 0) || (strcmp(argv[i], "-u") == 0))
+  for(int i=1; i<argc; i++)
+    {
+      if ((strcmp(argv[i], "--help") == 0) || (strcmp(argv[i], "-h") == 0) || (strcmp(argv[i], "-?") == 0))
         {
-            UARTEnableStdout(true);
+          printf(
+                 "Virtual Jaguar " VJ_RELEASE_VERSION " (" VJ_RELEASE_SUBVERSION ") Rx - " __DATE__ "\n"
+                 "Based upon Virtual Jaguar core v1.0.0 by David Raingeard.\n"
+                 "Based upon the work by James Hammons (Linux/WIN32), Niels Wagenaar (Linux/WIN32),\n"
+                 "Carwin Jones (BeOS), and Adam Green (MacOS)\n"
+                 "Contact: http://sdlemu.ngemu.com/ | sdlemu@ngemu.com\n"
+                 "Contact: https://github.com/djipi/Virtual-Jaguar-Rx | djipi.mari@gmail.com\n"
+                 "\n"
+                 "Usage:\n"
+                 "   virtualjaguar [<filename>] [switches]\n"
+                 "\n"
+                 "   Option            Description\n"
+                 "   ----------------  -----------------------------------\n"
+                 "   <filename>        Name of file to autoload\n"
+                 "   --alpine      -a  Put Virtual Jaguar into Alpine mode\n"
+                 "   --debugger    -D  Put Virtual Jaguar into Debugger mode\n"
+                 "   --pal         -p  PAL mode\n"
+                 "   --ntsc        -n  NTSC mode\n"
+                 "   --dram-max        Set DRAM size to 8MB\n"
+                 "   --bios        -b  Boot using Atari Jaguar BIOS\n"
+                 "   --no-bios         Do not use Atari Jaguar BIOS\n"
+                 "   --gpu         -g  Enable GPU\n"
+                 "   --no-gpu          Disable GPU\n"
+                 "   --dsp         -d  Enable DSP\n"
+                 "   --no-dsp          Disable DSP\n"
+                 "   --fullscreen  -f  Start in full screen mode\n"
+                 "   --blur        -B  Enable GL bilinear filter\n"
+                 "   --no-blur         Disable GL bilinear filtering\n"
+                 "   --log         -l  Create and use log file\n"
+                 "   --no-log          Do not use log file (default)\n"
+                 "   --help        -h  Show this message\n"
+                 "                 -?  Show this message\n"
+                 "   --es-all          Erase all settings\n"
+                 "   --es-ui           Erase UI settings only\n"
+                 "   --es-alpine       Erase alpine mode settings only\n"
+                 "   --es-debugger     Erase debugger mode settings only\n"
+                 "   --please-dont-kill-my-computer\n"
+                 "                 -z  Run Virtual Jaguar without \"snow\"\n"
+                 "   --stdout      -u  Output UART to stdout\n"
+                 "\n"
+                 "Invoking Virtual Jaguar with no filename will cause it to boot up\n"
+                 "with the VJ GUI. Using Alpine mode will enable log file.\n"
+                 "\n");
+          return false;
         }
 
-		// Check for filename
-		if (argv[i][0] != '-')
-		{
-			loadAndGo = true;
-			filename = argv[i];
-		}
-	}
+      // Easter egg
+      if (strcmp(argv[i], "--yarrr") == 0)
+        {
+          printf("\n");
+          printf("Shiver me timbers!\n");
+          printf("\n");
+          return false;
+        }
 
-	return true;
+      // Erase settings
+      if (strstr(argv[i], "--es-"))
+        {
+          printf("\n");
+          if (EraseSettings(&argv[i][5]))
+            {
+              printf("Settings have been erased");
+            }
+          else
+            {
+              printf("No requested settings have been found");
+            }
+          printf("\n\n");
+          return false;
+        }
+
+      // Alpine/Debug mode
+      if ((strcmp(argv[i], "--alpine") == 0) || (strcmp(argv[i], "-a") == 0))
+        {
+          printf("Alpine Mode enabled.\n");
+          vjs.hardwareTypeAlpine = true;
+          // We also enable logging as well :-)
+          useLogfile = true;
+        }
+
+      // Debugger mode
+      if ((strcmp(argv[i], "--debugger") == 0) || (strcmp(argv[i], "-D") == 0))
+        {
+          printf("Debugger mode enabled.\n");
+          vjs.softTypeDebugger = true;
+        }
+
+      // No snow display
+      if ((strcmp(argv[i], "--please-dont-kill-my-computer") == 0) || (strcmp(argv[i], "-z") == 0))
+        {
+          noUntunedTankPlease = true;
+        }
+
+      // Log file
+      if ((strcmp(argv[i], "--log") == 0) || (strcmp(argv[i], "-l") == 0))
+        {
+          printf("Log file enabled.\n");
+          useLogfile = true;
+        }
+
+      // No log file
+      if (strcmp(argv[i], "--no-log") == 0)
+        {
+          printf("Log file disabled.\n");
+          useLogfile = false;
+        }
+
+      // DRAM size max
+      if (strcmp(argv[i], "--dram-max") == 0)
+        {
+          printf("DRAM size set at 8 MBytes.\n");
+          vjs.DRAM_size = 0x800000;
+        }
+
+      if ((strcmp(argv[i], "--stdout") == 0) || (strcmp(argv[i], "-u") == 0))
+        {
+          UARTEnableStdout(true);
+        }
+
+      // Check for filename
+      if (argv[i][0] != '-')
+        {
+          loadAndGo = true;
+          filename = argv[i];
+        }
+    }
+
+  return true;
 }
 
 
@@ -315,112 +323,112 @@ bool ParseCommandLine(int argc, char * argv[])
 //
 void ParseOptions(int argc, char * argv[])
 {
-	for(int i=1; i<argc; i++)
-	{
-		// PAL mode
-		if ((strcmp(argv[i], "--pal") == 0) || (strcmp(argv[i], "-p") == 0))
-		{
-			vjs.hardwareTypeNTSC = false;
-		}
+  for(int i=1; i<argc; i++)
+    {
+      // PAL mode
+      if ((strcmp(argv[i], "--pal") == 0) || (strcmp(argv[i], "-p") == 0))
+        {
+          vjs.hardwareTypeNTSC = false;
+        }
 
-		// NTSC mode
-		if ((strcmp(argv[i], "--ntsc") == 0) || (strcmp(argv[i], "-n") == 0))
-		{
-			vjs.hardwareTypeNTSC = true;
-		}
+      // NTSC mode
+      if ((strcmp(argv[i], "--ntsc") == 0) || (strcmp(argv[i], "-n") == 0))
+        {
+          vjs.hardwareTypeNTSC = true;
+        }
 
-		// Boot with Bios
-		if ((strcmp(argv[i], "--bios") == 0) || (strcmp(argv[i], "-b") == 0))
-		{
-			vjs.useJaguarBIOS = true;
-		}
+      // Boot with Bios
+      if ((strcmp(argv[i], "--bios") == 0) || (strcmp(argv[i], "-b") == 0))
+        {
+          vjs.useJaguarBIOS = true;
+        }
 
-		// No boot with Bios
-		if (strcmp(argv[i], "--no-bios") == 0)
-		{
-			vjs.useJaguarBIOS = false;
-		}
+      // No boot with Bios
+      if (strcmp(argv[i], "--no-bios") == 0)
+        {
+          vjs.useJaguarBIOS = false;
+        }
 
-		// GPU enable
-		if ((strcmp(argv[i], "--gpu") == 0) || (strcmp(argv[i], "-g") == 0))
-		{
-			vjs.GPUEnabled = true;
-		}
+      // GPU enable
+      if ((strcmp(argv[i], "--gpu") == 0) || (strcmp(argv[i], "-g") == 0))
+        {
+          vjs.GPUEnabled = true;
+        }
 
-		// GPU disable
-		if (strcmp(argv[i], "--no-gpu") == 0)
-		{
-			vjs.GPUEnabled = false;
-		}
+      // GPU disable
+      if (strcmp(argv[i], "--no-gpu") == 0)
+        {
+          vjs.GPUEnabled = false;
+        }
 
-		// DSP enable
-		if ((strcmp(argv[i], "--dsp") == 0) || (strcmp(argv[i], "-d") == 0))
-		{
-			vjs.DSPEnabled = true;
-			vjs.audioEnabled = true;
-		}
+      // DSP enable
+      if ((strcmp(argv[i], "--dsp") == 0) || (strcmp(argv[i], "-d") == 0))
+        {
+          vjs.DSPEnabled = true;
+          vjs.audioEnabled = true;
+        }
 
-		// DSP disable
-		if (strcmp(argv[i], "--no-dsp") == 0)
-		{
-			vjs.DSPEnabled = false;
-			vjs.audioEnabled = false;
-		}
+      // DSP disable
+      if (strcmp(argv[i], "--no-dsp") == 0)
+        {
+          vjs.DSPEnabled = false;
+          vjs.audioEnabled = false;
+        }
 
-		// Fullscreen  mode
-		if ((strcmp(argv[i], "--fullscreen") == 0) || (strcmp(argv[i], "-f") == 0))
-		{
-			vjs.fullscreen = true;
-		}
+      // Fullscreen  mode
+      if ((strcmp(argv[i], "--fullscreen") == 0) || (strcmp(argv[i], "-f") == 0))
+        {
+          vjs.fullscreen = true;
+        }
 
-		// Enable GL bilinear filter
-		if ((strcmp(argv[i], "--blur") == 0) || (strcmp(argv[i], "-B") == 0))
-		{
-			vjs.glFilter = 1;
-		}
+      // Enable GL bilinear filter
+      if ((strcmp(argv[i], "--blur") == 0) || (strcmp(argv[i], "-B") == 0))
+        {
+          vjs.glFilter = 1;
+        }
 
-		// Disable GL bilinear filter
-		if (strcmp(argv[i], "--no-blur") == 0)
-		{
-			vjs.glFilter = 0;
-		}
+      // Disable GL bilinear filter
+      if (strcmp(argv[i], "--no-blur") == 0)
+        {
+          vjs.glFilter = 0;
+        }
 
-		if ((strcmp(argv[i], "--stdout") == 0) || (strcmp(argv[i], "-u") == 0))
-		{
-		    UARTEnableStdout(true);
-		}
-	}
+      if ((strcmp(argv[i], "--stdout") == 0) || (strcmp(argv[i], "-u") == 0))
+        {
+          UARTEnableStdout(true);
+        }
+    }
 }
 
 #if 0
-	bool useJoystick;
-	int32 joyport;								// Joystick port
-	bool hardwareTypeNTSC;						// Set to false for PAL
-	bool useJaguarBIOS;
-	bool GPUEnabled;
-	bool DSPEnabled;
-	bool usePipelinedDSP;
-	bool fullscreen;
-	bool useOpenGL;
-	uint32 glFilter;
-	bool hardwareTypeAlpine;
-	bool softTypeDebugger;
-	bool audioEnabled;
-	uint32 frameSkip;
-	uint32 renderType;
-	bool allowWritesToROM;
+bool useJoystick;
+int32 joyport;								// Joystick port
+bool hardwareTypeNTSC;						// Set to false for PAL
+bool useJaguarBIOS;
+bool GPUEnabled;
+bool DSPEnabled;
+bool usePipelinedDSP;
+bool fullscreen;
+bool useOpenGL;
+uint32 glFilter;
+bool hardwareTypeAlpine;
+bool softTypeDebugger;
+bool audioEnabled;
+uint32 frameSkip;
+uint32 renderType;
+bool allowWritesToROM;
 
-	// Keybindings in order of U, D, L, R, C, B, A, Op, Pa, 0-9, #, *
+// Keybindings in order of U, D, L, R, C, B, A, Op, Pa, 0-9, #, *
 
-	uint32 p1KeyBindings[21];
-	uint32 p2KeyBindings[21];
+uint32 p1KeyBindings[21];
+uint32 p2KeyBindings[21];
 
-	// Paths
+// Paths
 
-	char ROMPath[MAX_PATH];
-	char jagBootPath[MAX_PATH];
-	char CDBootPath[MAX_PATH];
-	char EEPROMPath[MAX_PATH];
-	char alpineROMPath[MAX_PATH];
-	char absROMPath[MAX_PATH];
+char ROMPath[MAX_PATH];
+char jagBootPath[MAX_PATH];
+char CDBootPath[MAX_PATH];
+char EEPROMPath[MAX_PATH];
+char alpineROMPath[MAX_PATH];
+char absROMPath[MAX_PATH];
 #endif

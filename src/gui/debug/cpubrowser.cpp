@@ -43,7 +43,7 @@ CPUBrowserWindow::CPUBrowserWindow(QWidget * parent/*= 0*/): QWidget(parent, Qt:
 	hbox1->addWidget(bpmAddress);
 	hbox1->addWidget(bpmContinue);
 
-	QFont fixedFont("Monaco", 14, QFont::Normal);
+	QFont fixedFont("Monaco", 12, QFont::Normal);
 //	QFont fixedFont("", 8, QFont::Normal);
 	fixedFont.setStyleHint(QFont::TypeWriter);
 	text->setFont(fixedFont);
@@ -254,7 +254,7 @@ void CPUBrowserWindow::RefreshContents(void)
 }
 
 
-// 
+//
 void CPUBrowserWindow::HoldBPM(void)
 {
 	bpmSaveActive = bpmActive;
@@ -262,7 +262,7 @@ void CPUBrowserWindow::HoldBPM(void)
 }
 
 
-// 
+//
 void CPUBrowserWindow::UnholdBPM(void)
 {
 	bpmActive = bpmSaveActive;
@@ -321,7 +321,7 @@ void CPUBrowserWindow::HandleBPMContinue(void)
 }
 
 
-// 
+//
 void CPUBrowserWindow::keyPressEvent(QKeyEvent * e)
 {
 	if (e->key() == Qt::Key_Escape)
@@ -375,4 +375,3 @@ void CPUBrowserWindow::keyPressEvent(QKeyEvent * e)
 #endif
 	}
 }
-
